@@ -58,7 +58,7 @@
       "url": "https://sakana.ai/",
       "startDate": "2026-10-19",
       "endDate": "",
-      "summary": "Video world models."
+      "summary": "Multimodal AI agents for world modeling."
     },
     {
       "name": "AIRoA",
@@ -136,8 +136,22 @@
       "name": "Research Funding",
       "url": "https://utf.u-tokyo.ac.jp/project/pjt96",
       "summary": "The University of Tokyo Leadership Development Program for Ph.D.",
-      "startDate": "2025-10-01",
+      "startDate": "2025-12-31",
       "endDate": "2028-03-31"
+    },
+    {
+      "name": "3rd Place",
+      "url": "https://doi.org/10.1145/3769748.3773362",
+      "summary": "The ACM MMAsia 2025 Grand Challenge: Multimodal Multiethnic Talking-Head Video Generation",
+      "startDate": "2025-12-01",
+      "endDate": "2025-12-31"
+    },
+    {
+      "name": "Spotlight Presentation",
+      "url": "https://www.dropbox.com/scl/fi/dnp4f7sav8d5ifskl5ysu/WMPC-P4-Tactile-IROS2023_Workshop-Tatsuya-KAMIJO.pdf?rlkey=uc5p6c43850mlxvzhog9drerh&e=1&dl=0",
+      "summary": "IROS 2023 Workshop on World Models and Predictive Coding in Cognitive Robotics",
+      "startDate": "2023-10-05",
+      "endDate": "2023-10-05"
     }
   ]
 }

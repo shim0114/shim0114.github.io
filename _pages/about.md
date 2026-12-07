@@ -11,6 +11,7 @@ profile:
   more_info: 
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
+side_projects: true # includes the list in _bibliography/side_projects.bib, under the selected papers
 social: true # includes social icons at the bottom of the page
 
 announcements:

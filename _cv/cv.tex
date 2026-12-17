@@ -1,0 +1,306 @@
+%-----------------------------------------------------------------------------------------------------------------------------------------------%
+%   Filled-in CV for Yuta Oshima — based on the autoCV template by Jitin Nair (MIT License).
+%-----------------------------------------------------------------------------------------------------------------------------------------------%
+ 
+%----------------------------------------------------------------------------------------
+%   DOCUMENT DEFINITION
+%----------------------------------------------------------------------------------------
+\documentclass[a4paper,11pt]{article}
+ 
+%----------------------------------------------------------------------------------------
+%   PACKAGES
+%----------------------------------------------------------------------------------------
+\usepackage{url}
+\usepackage{parskip}
+ 
+%other packages for formatting
+\RequirePackage{color}
+\RequirePackage{graphicx}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage[scale=0.9]{geometry}
+ 
+%tabularx environment
+\usepackage{tabularx}
+ 
+%for lists within experience section
+\usepackage{enumitem}
+ 
+% centered version of 'X' col. type
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+ 
+%to prevent spillover of tabular into next pages
+\usepackage{supertabular}
+\usepackage{tabularx}
+\newlength{\fullcollw}
+\setlength{\fullcollw}{0.47\textwidth}
+ 
+%custom \section
+\usepackage{titlesec}
+\usepackage{multicol}
+\usepackage{multirow}
+ 
+\titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{10pt}{10pt}
+ 
+%Setup hyperref package, and colours for links
+\usepackage[unicode, draft=false]{hyperref}
+\definecolor{linkcolour}{rgb}{0,0.2,0.6}
+\definecolor{accent}{HTML}{8C1515}
+\hypersetup{colorlinks,breaklinks,urlcolor=linkcolour,linkcolor=linkcolour}
+ 
+% (fontawesome5 omitted — no icons used in this CV)
+ 
+% job listing environments
+\newenvironment{jobshort}[2]
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1} & \hfill &  #2 \\[3.75pt]
+    \end{tabularx}
+    }
+    {
+    }
+ 
+\newenvironment{joblong}[2]
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1} & \hfill &  #2 \\[3.75pt]
+    \end{tabularx}
+    \begin{minipage}[t]{\linewidth}
+    \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=3pt,label=--]
+    }
+    {
+    \end{itemize}
+    \end{minipage}
+    }
+ 
+% Publication helper commands (so links render compactly)
+\newcommand{\pubarxiv}[1]{\href{#1}{\mbox{[arXiv]}}}
+\newcommand{\pubopenrev}[1]{\href{#1}{\mbox{[OpenReview]}}}
+\newcommand{\pubcode}[1]{\href{#1}{\mbox{[Code]}}}
+\newcommand{\pubdata}[1]{\href{#1}{\mbox{[Data]}}}
+\newcommand{\pubhf}[1]{\href{#1}{\mbox{[HuggingFace]}}}
+\newcommand{\pubproj}[1]{\href{#1}{\mbox{[Project]}}}
+\newcommand{\pubdoi}[1]{\href{#1}{\mbox{[DOI]}}}
+\newcommand{\pubpdf}[1]{\href{#1}{\mbox{[PDF]}}}
+\newcommand{\pubwebsite}[1]{\href{#1}{\mbox{[Website]}}}
+\newcommand{\pubaward}[1]{\textcolor{accent}{\textbf{#1}}}
+ 
+% Author homepage shortcuts
+\newcommand{\matsuo}{\href{https://ymatsuo.com/en/}{Yutaka Matsuo}}
+\newcommand{\furuta}{\href{https://frt03.github.io/}{Hiroki Furuta}}
+\newcommand{\david}{\href{https://scholar.google.com/citations?user=N7X-kbUAAAAJ&hl=en}{David Ha}}
+
+%----------------------------------------------------------------------------------------
+%   BEGIN DOCUMENT
+%----------------------------------------------------------------------------------------
+\begin{document}
+
+\pagestyle{empty}
+
+%----------------------------------------------------------------------------------------
+%   TITLE
+%----------------------------------------------------------------------------------------
+\begin{tabularx}{\linewidth}{@{} C @{}}
+\Huge{Yuta Oshima} \\[7.5pt]
+The University of Tokyo \ $|$ \ Tokyo, Japan \\[4pt]
+\href{tel:+819035230449}{(+81) 90-3523-0449} \ $|$ \ 
+\href{mailto:yuta.oshima@weblab.t.u-tokyo.ac.jp}{yuta.oshima@weblab.t.u-tokyo.ac.jp} \ $|$ \ 
+\href{https://shim0114.github.io/}{shim0114.github.io} \ $|$ \ 
+\href{https://scholar.google.com/citations?user=V_tVbiIAAAAJ}{Google Scholar}
+\\
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+%   EDUCATION
+%----------------------------------------------------------------------------------------
+\section{Education}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+Apr. 2025 -- Present   & Ph.D.\ in Computer Science at \textbf{The University of Tokyo} \\[1pt]
+& Advisor: Prof.\ \matsuo{}\\[3pt]
+Apr. 2023 -- Mar. 2025 & M.S.\ in Computer Science at \textbf{The University of Tokyo} \\[3pt]
+Apr. 2019 -- Mar. 2023 & B.S.\ in Engineering at \textbf{The University of Tokyo} \\
+\end{tabularx}
+ 
+%----------------------------------------------------------------------------------------
+%   SELECTED PUBLICATIONS
+%----------------------------------------------------------------------------------------
+\section{Publications}
+
+
+\paragraph{Preprints}
+
+\begin{enumerate}[resume, leftmargin=2.4em, itemsep=1pt, label={[\arabic*]}]
+
+  \item \underline{\textbf{Y. Oshima}}, M. Yoshimura, M. Suzuki, Y. Matsuo, H. Furuta.
+  \textit{VIF-Bench: Evaluating Visual Instruction Following in Multi-Reference Image Generation}.
+  Preprint, 2026.
+  ~\pubarxiv{https://arxiv.org/abs/2609.37709}
+  ~\pubcode{https://github.com/shim0114/VIF-Bench}
+  ~\pubhf{https://huggingface.co/datasets/shim0114/VIF-Bench}
+
+  \item Y. Koen, T. Miyanishi, \underline{\textbf{Y. Oshima}}, S. Morikuni,
+  D. Azuma, M. Suzuki, Y. Matsuo.
+  \textit{Rethinking High-Fidelity View Synthesis: Simple Homography Augmentation for Viewpoint-Robust VLAs}.
+  Preprint, 2026.
+  ~\pubarxiv{https://arxiv.org/abs/2612.25825}
+
+\end{enumerate}
+
+\vspace{-0.8em}
+\paragraph{International Conference}
+
+\begin{enumerate}[leftmargin=2.4em, itemsep=1pt, label={[\arabic*]}]
+
+  \item \underline{\textbf{Y. Oshima}}, K. Onoda, Y. Iwasawa,
+  M. Suzuki, Y. Matsuo, H. Furuta.
+  \textit{AutoRef: Harness Optimization for Agentic Multi-Reference Image Generation}.
+  \pubaward{ICLR 2027}.
+  ~\pubarxiv{https://arxiv.org/abs/2609.35530}
+  ~\pubopenrev{https://openreview.net/forum?id=e8sL4CCesk}
+  ~\pubcode{https://github.com/KuOnoda/AutoRef}
+
+  \item \underline{\textbf{Y. Oshima}}, D. Miyake, K. Matsutani, Y. Iwasawa, M. Suzuki, Y. Matsuo, H. Furuta.
+  \textit{MultiBanana: A Challenging Benchmark for Multi-Reference Text-to-Image Generation}.
+  \pubaward{CVPR 2026 Main}.
+  ~\pubarxiv{https://arxiv.org/abs/2511.22989}
+  ~\pubcode{https://github.com/matsuolab/multibanana}
+  ~\pubhf{https://huggingface.co/datasets/kohsei/MultiBanana-Benchmark}
+
+  \item \underline{\textbf{Y. Oshima}}, M. Suzuki, Y. Matsuo, H. Furuta.
+  \textit{Inference-Time Text-to-Video Alignment with Diffusion Latent Beam Search}.
+  \pubaward{NeurIPS 2025}.
+  ~\pubarxiv{https://arxiv.org/abs/2501.19252}
+  ~\pubopenrev{https://openreview.net/forum?id=c9EAmyYPOv}
+  ~\pubcode{https://github.com/shim0114/T2V-Diffusion-Search}
+  ~\pubproj{https://sites.google.com/view/t2v-dlbs}
+
+  \item K. Onoda, P. Parmas, H. Furuta, S. Nishimori,
+  \underline{\textbf{Y. Oshima}}, S. Taniguchi, Y. Matsuo.
+  \textit{Multi-Axis Max@K Reinforcement Learning for Representative Diversity in Text-to-Image Generation}.
+  \textbf{WACV 2027}.
+  ~\pubarxiv{https://arxiv.org/abs/2607.14962}
+
+  \item H. Zhang, \underline{\textbf{Y. Oshima}}, X. Du, C. Wang, I. Li, Y. Iwasawa, Y. Matsuo.
+  \textit{SMC-ITA: Sequential Monte Carlo Inference-Time Alignment for Video-to-Audio Generation}.
+  \textbf{APSIPA ASC 2026}.
+  ~\pubarxiv{https://arxiv.org/abs/2606.08393}
+
+  \item S. Taniguchi, K. Harada, G. Minegishi,
+  \underline{\textbf{Y. Oshima}}, S. C. Jeong, G. Nagahara,
+  T. Iiyama, M. Suzuki, Y. Iwasawa, Y. Matsuo.
+  \textit{ADOPT: Modified Adam Can Converge with Any $\beta_2$ with the Optimal Rate}.
+  \textbf{NeurIPS 2024}.
+  ~\pubarxiv{https://arxiv.org/abs/2411.02853}
+  ~\pubopenrev{https://openreview.net/forum?id=rzvVm0LsyK}
+  ~\pubcode{https://github.com/iShohei220/adopt}
+
+\end{enumerate}
+
+\vspace{-0.8em}
+\paragraph{Journal}
+
+\begin{enumerate}[resume, leftmargin=2.4em, itemsep=1pt, label={[\arabic*]}]
+
+  \item \underline{\textbf{Y. Oshima}}, Y. Iwasawa, M. Suzuki,
+  Y. Matsuo, H. Furuta.
+  \textit{WorldPack: Dynamic Frame Compression for Long-context Video World Modeling}.
+  \pubaward{TMLR}, 2026.
+  ~\pubarxiv{https://arxiv.org/abs/2512.02473}
+  ~\pubopenrev{https://openreview.net/forum?id=zJuiG3PiNJ}
+
+  \item \underline{\textbf{Y. Oshima}}, S. Taniguchi, M. Suzuki, Y. Matsuo.
+  \textit{SSM Meets Video Diffusion Models: Efficient Video Generation with Structured State Spaces}.
+  \textbf{New Generation Computing}, 2026.
+  ~\pubdoi{https://doi.org/10.1007/s00354-026-00326-8}
+  ~\pubarxiv{https://arxiv.org/abs/2403.07711}
+
+  \item \underline{\textbf{Y. Oshima}}, M. Suzuki, Y. Matsuo.
+  \textit{Enhancing Unimodal Latent Representations in Multimodal VAEs through Iterative Amortized Inference}.
+  \textbf{New Generation Computing}, 2026.
+  ~\pubdoi{https://doi.org/10.1007/s00354-026-00321-z}
+  ~\pubarxiv{https://arxiv.org/abs/2410.11403}
+
+\end{enumerate}
+
+\vspace{-0.8em}
+\paragraph{Workshop}
+
+\begin{enumerate}[resume, leftmargin=2.4em, itemsep=1pt, label={[\arabic*]}]
+
+  \item R. Takahashi, R. Li, \underline{\textbf{Y. Oshima}}, S. Kuno,
+  R. Morita, I. Sukeda.
+  \textit{AKITalk: Audio-Implicit Keypoints for Identity-Preserving Talking-Head Video Synthesis}.
+  \textbf{MMAsia 2025 Grand Challenge}, \textbf{3rd Place}.
+  ~\pubdoi{https://doi.org/10.1145/3769748.3773362}
+
+  \item T. Kamijo, T. Iiyama, \underline{\textbf{Y. Oshima}},
+  G. Venture, T. Matsushima, Y. Matsuo, Y. Iwasawa.
+  \textit{Tactile In-Hand Pose Estimation through Perceptual Inference}.
+  \textbf{IROS 2023 Workshop}, \textbf{Spotlight}.
+  ~\pubpdf{https://www.dropbox.com/scl/fi/dnp4f7sav8d5ifskl5ysu/WMPC-P4-Tactile-IROS2023_Workshop-Tatsuya-KAMIJO.pdf?rlkey=uc5p6c43850mlxvzhog9drerh\&e=1\&dl=0}
+
+\end{enumerate}
+ 
+%----------------------------------------------------------------------------------------
+%   RESEARCH EXPERIENCE
+%----------------------------------------------------------------------------------------
+\section{Work \& Research Experience}
+
+\begin{jobshort}{Google PhD Fellow, Google}{Oct. 2026 -- Sep. 2027}
+\begin{itemize}[leftmargin=1.2em, nosep]
+  \item Awarded the 2026 Google PhD Fellowship in Machine Perception.
+  \item Conducted independent PhD research with the mentorship of \furuta{} at Google DeepMind.
+\end{itemize}
+\end{jobshort}
+
+\begin{jobshort}{Research Intern, Sakana AI}{Oct. 2026 -- Present}
+\begin{itemize}[leftmargin=1.2em, nosep]
+  \item Multimodal AI agents for world modeling.
+\end{itemize}
+\end{jobshort}
+
+\begin{jobshort}{Research Intern, AIRoA}{Oct. 2026 -- Present}
+\begin{itemize}[leftmargin=1.2em, nosep]
+  \item Video foundation models for robotics.
+\end{itemize}
+\end{jobshort}
+
+\begin{jobshort}{Researcher, EQUES Inc.}{Jul. 2025 -- May 2026}
+\begin{itemize}[leftmargin=1.2em, nosep]
+\item GenAI for anime, supported by Japan's Ministry of Economy, Trade and Industry (METI).
+\end{itemize}
+\end{jobshort}
+ 
+\begin{jobshort}{PhD Student, The University of Tokyo}{Mar. 2023 -- Present}
+\begin{itemize}[leftmargin=1.2em, nosep]
+\item Matsuo-Iwasawa Lab, advised by Prof. \matsuo{}.
+\end{itemize}
+\end{jobshort}
+
+%----------------------------------------------------------------------------------------
+%   ACADEMIC HONORS
+%----------------------------------------------------------------------------------------
+\section{Awards \& Honors}
+ 
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+2026 & \pubaward{Google PhD Fellowship in Machine Perception} \pubwebsite{https://research.google/programs-and-events/phd-fellowship/recipients/?filtertab=2026} \\[3pt]
+2026 & \textbf{Overseas Travel Grant for CVPR 2026}, The Telecommunications Advancement Foundation \\[3pt]
+2025 & \textbf{Research Funding}, The University of Tokyo Leadership Development Program for Ph.D.\\[3pt]
+2025 & \textbf{3rd Place}, The ACM MMAsia 2025 Grand Challenge: Multimodal Multiethnic Talking-Head Video Generation~\pubdoi{https://doi.org/10.1145/3769748.3773362} \\[3pt]
+2023 & \textbf{Spotlight Presentation}, IROS 2023 Workshop on World Models and Predictive Coding in Cognitive Robotics~\pubpdf{https://www.dropbox.com/scl/fi/dnp4f7sav8d5ifskl5ysu/WMPC-P4-Tactile-IROS2023_Workshop-Tatsuya-KAMIJO.pdf?rlkey=uc5p6c43850mlxvzhog9drerh\&e=1\&dl=0} \\ 
+\end{tabularx}
+ 
+%----------------------------------------------------------------------------------------
+%   ACADEMIC SERVICE
+%----------------------------------------------------------------------------------------
+\section{Academic Service}
+ 
+\textbf{Conference Reviewer:} CVPR (2026, 2027), ECCV (2026), ICLR (2026, 2027), ICML (2026; silver reviewer, 2027), NeurIPS (2026), WACV (2027)
+
+\textbf{Journal Reviewer:} TMLR
+ 
+\vfill
+\center{\footnotesize Last updated: \today}
+ 
+\end{document}
+ 

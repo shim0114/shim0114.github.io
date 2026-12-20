@@ -18,6 +18,11 @@ Yuta Oshima の個人サイト(al-folio、Jekyll)です。サイトと CV の更
 - ティザー画像は `assets/img/publication_preview/` に置き、`preview={ファイル名}` で指定します。
 - NeurIPS や ICLR のように OpenReview で公開されている論文は、`url` に OpenReview のフォーラムのリンクを入れます。
 
+### About ページ
+
+- 研究テーマの後ろの `[TMLR 2026 · NeurIPS 2025 · …]`(`_pages/about.md` の `theme-works`)は、selected の論文を `href="#bibtex のキー"` で指しています。selected の論文を足す・外す・キーを変えるときは、ここもそろえてください。リンクの文字はバッジと同じ会議名と年にします。
+- カーソルを合わせたときの動きは `assets/js/research-threads.js`、見た目は `_sass/_research_threads.scss` です。
+
 ### CV
 
 - `_cv/` で `make`(中身は `latexmk -pdf cv.tex`)を実行すると `cv.pdf` ができます。これを `assets/pdf/YutaOshima_CV.pdf` にコピーします。2 ページに収まっていることを確認してください。

@@ -260,10 +260,13 @@
         <a href="{{ entry.huggingface }}" class="btn btn-sm z-depth-0" role="button">Hugging Face</a>
       {% endif %}
       {% if entry.impact_badge %}
-        {% if entry.huggingface %}
-          <a href="{{ entry.huggingface }}" class="impact-badge">{{ entry.impact_badge }}</a>
+        {% comment %} The number of downloads is updated at build time, see _plugins/huggingface-downloads.rb {% endcomment %}
+        {% assign impact_badge = entry.impact_badge | hf_downloads: entry.huggingface %}
+        {% assign impact_url = entry.impact_url | default: entry.huggingface %}
+        {% if impact_url %}
+          <a href="{{ impact_url }}" class="impact-badge">{{ impact_badge }}</a>
         {% else %}
-          <span class="impact-badge">{{ entry.impact_badge }}</span>
+          <span class="impact-badge">{{ impact_badge }}</span>
         {% endif %}
       {% endif %}
     </div>

@@ -318,6 +318,7 @@ filtered_bibtex_keywords:
     google_scholar_id,
     html,
     impact_badge,
+    impact_url,
     inspirehep_id,
     pdf,
     poster,

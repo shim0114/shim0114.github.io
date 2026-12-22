@@ -2,7 +2,7 @@ require "json"
 require "net/http"
 require "uri"
 
-# Keeps the "150K+ downloads on Hugging Face" badges in the publications current: the
+# Keeps the "160K+ downloads on Hugging Face" badges in the publications current: the
 # number is looked up on the Hugging Face Hub each time the site is built.
 #
 #   {{ entry.impact_badge | hf_downloads: entry.huggingface }}
@@ -25,16 +25,16 @@ module Jekyll
         @downloads[link]
       end
 
-      # 168231 -> "168K+", 1250000 -> "1.2M+". Rounded down, so the "+" always holds.
+      # 168231 -> "160K+", 1250000 -> "1.2M+": the first two digits, with the rest
+      # rounded down, so the "+" always holds.
       def short(count)
-        if count >= 1_000_000
-          millions, tenths = (count / 100_000).divmod(10)
-          tenths.zero? ? "#{millions}M+" : "#{millions}.#{tenths}M+"
-        elsif count >= 1_000
-          "#{count / 1_000}K+"
-        else
-          count.to_s
-        end
+        return count.to_s if count < 1_000
+
+        rounded = count.floor(2 - count.digits.length)
+        size, unit = rounded >= 1_000_000 ? [1_000_000, "M"] : [1_000, "K"]
+        whole, rest = rounded.divmod(size)
+        tenths = rest * 10 / size
+        "#{tenths.zero? ? whole : "#{whole}.#{tenths}"}#{unit}+"
       end
 
       private

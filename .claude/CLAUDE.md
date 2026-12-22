@@ -17,7 +17,7 @@ Yuta Oshima の個人サイト(al-folio、Jekyll)です。サイトと CV の更
 - プレプリントは `@misc`、`abbr={Preprint}`、`kind={Preprint}` です。
 - ティザー画像は `assets/img/publication_preview/` に置き、`preview={ファイル名}` で指定します。
 - NeurIPS や ICLR のように OpenReview で公開されている論文は、`url` に OpenReview のフォーラムのリンクを入れます。
-- ダウンロード数のバッジ(`impact_badge={168K+ downloads on Hugging Face}`)の数字は、サイトをビルドするたびに `huggingface` のリンク先の累計ダウンロード数に置き換わります(`_plugins/huggingface-downloads.rb`)。bib に書いた数字は、取得に失敗したときに出る予備です。バッジのリンク先は `impact_url` で、本人がダウンロード数を見ている Model Pulse のページにしています。
+- ダウンロード数のバッジ(`impact_badge={160K+ downloads on Hugging Face}`)の数字は、サイトをビルドするたびに `huggingface` のリンク先の累計ダウンロード数に置き換わります(`_plugins/huggingface-downloads.rb`)。上から 2 桁だけ残して切り捨てます(168,231 なら 160K+)。bib に書いた数字は、取得に失敗したときに出る予備です。バッジのリンク先は `impact_url` で、本人がダウンロード数を見ている Model Pulse のページにしています。
 
 ### About ページ
 

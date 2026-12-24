@@ -21,7 +21,8 @@ Yuta Oshima の個人サイト(al-folio、Jekyll)です。サイトと CV の更
 
 ### About ページ
 
-- 研究テーマの後ろの `[TMLR 2026 · NeurIPS 2025 · …]`(`_pages/about.md` の `theme-works`)は、selected の論文を `href="#bibtex のキー"` で指しています。selected の論文を足す・外す・キーを変えるときは、ここもそろえてください。リンクの文字はバッジと同じ会議名と年にします。
+- 研究テーマの後ろの `[TMLR 2026 · NeurIPS 2025 · …]`(`_pages/about.md` の `theme-works`)は、selected の論文を `href="#bibtex のキー"` で指しています。ここから指している論文を selected から外したり、キーを変えたりするときは、ここもそろえてください。リンクの文字はバッジと同じ会議名と年にします。
+- selected の論文がすべてここに載るわけではありません。WACV 2027 と ICLR 2024 WS は、selected には入れますが、ここには足しません(本人の希望)。
 - カーソルを合わせたときの動きは `assets/js/research-threads.js`、見た目は `_sass/_research_threads.scss` です。
 - カーソルを合わせたときは、段落の下に論文のタイトルを出すだけにします。下の論文に色を付けるなどの演出は付けません(本人の希望)。
 

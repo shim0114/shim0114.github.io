@@ -28,4 +28,4 @@ latest_posts:
 I’m a second-year Ph.D. student at the University of Tokyo, advised by Professor [Yutaka Matsuo](https://ymatsuo.com/en/), and a recipient of the [Google PhD Fellowship](https://research.google/programs-and-events/phd-fellowship/recipients/?filtertab=2026) (2026). I’m also interning at [Sakana AI](https://sakana.ai/) and [AIRoA](https://www.airoa.org/).
 
 <!-- The themes in <strong> get a marker stroke from _sass/_research_threads.scss. -->
-<p class="research-themes">My research goal is to build AI that lets anyone turn their imagination into images, videos, and playable 3D worlds. To this end, I focus on <strong>multimodal understanding and generation</strong>. Recently, I’ve been focusing on <strong>coding agents for vision generation</strong>.</p>
+<p class="research-themes">My research goal is to build AI that lets anyone turn their imagination into images, videos, and playable 3D worlds. Recently I’ve been focusing on <strong>coding agents for vision generation</strong>, <strong>world models</strong>, and <strong>video generation</strong>.</p>

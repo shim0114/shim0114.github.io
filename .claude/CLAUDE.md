@@ -26,7 +26,7 @@ Yuta Oshima の個人サイト(al-folio、Jekyll)です。サイトと CV の更
 
 - 研究紹介の段落(`_pages/about.md` の `research-themes`)は文章だけにします。会議名のリンクや、カーソルを合わせたときの表示は付けません(本人の希望)。
 - 段落の中の研究テーマは `<strong>` で囲みます。下線のマーカーは `_sass/_research_threads.scss` で付けています。
-- selected に入れる論文は本人が決めます。いまは、WACV 2027 は入れず、ICLR 2024 WS は入れています。
+- selected に入れる論文と並び順は本人が決めます。いまは AutoRef、WorldPack、MultiBanana、DLBS、SSM(ICLR 2024 WS)の順で、WACV 2027 は入れていません。並びは `papers.bib` に書いた順です。
 - 一段落目のインターン先は、CV(`_cv/cv.tex` と `assets/json/resume.json`)の職歴とそろえます。
 
 ### CV

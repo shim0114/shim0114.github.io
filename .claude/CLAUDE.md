@@ -16,6 +16,7 @@ Yuta Oshima の個人サイト(al-folio、Jekyll)です。サイトと CV の更
 - 会議論文は `@inproceedings` にして、`abbr={ICLR 2027}` のように略称と年、`booktitle={International Conference on Learning Representations (ICLR)}` のように「正式名称 (略称)」、`year` に会議の年、`kind={Conference}` を書きます。
 - プレプリントは `@misc`、`abbr={Preprint}`、`kind={Preprint}` です。
 - ティザー画像は `assets/img/publication_preview/` に置き、`preview={ファイル名}` で指定します。
+- 映像から作る動くティザーは、GIF ではなくアニメーション WebP にします(色数の制限がなく、同じ容量で大きくできます)。スマホ幅や拡大表示でも粗く見えないように、幅は 960 px ほどにします。Eclipse Tokyo のティザーは、ゲームのリポジトリ(`shim0114/eclipse-tokyo`)の `docs/media/eclipse-tokyo-astra-main-1080p.mp4` の冒頭 12 秒から作りました(960 px、15 fps、品質 66)。
 - NeurIPS や ICLR のように OpenReview で公開されている論文は、`url` に OpenReview のフォーラムのリンクを入れます。
 - ダウンロード数のバッジ(`impact_badge={160K+ downloads on Hugging Face}`)の数字は、サイトをビルドするたびに `huggingface` のリンク先の累計ダウンロード数に置き換わります(`_plugins/huggingface-downloads.rb`)。上から 2 桁だけ残して切り捨てます(168,231 なら 160K+)。bib に書いた数字は、取得に失敗したときに出る予備です。バッジのリンク先は `impact_url` で、本人がダウンロード数を見ている Model Pulse のページにしています。
 

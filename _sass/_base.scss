@@ -749,6 +749,26 @@ footer.sticky-bottom {
     li {
       margin-bottom: 1rem;
 
+      // Beside the text, the teaser is 150px wide (180px with the column's padding) and the text takes the rest,
+      // short of a 50px margin on wider screens. On phones the two are stacked at full width.
+      @media (min-width: 576px) {
+        > .row > .abbr {
+          flex: 0 0 180px;
+          max-width: none;
+        }
+
+        > .row > .abbr + div {
+          flex: 1 1 0;
+          max-width: none;
+        }
+      }
+
+      @media (min-width: 768px) {
+        > .row > .abbr + div {
+          margin-right: 50px;
+        }
+      }
+
       .preview {
       }
 

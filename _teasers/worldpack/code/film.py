@@ -63,18 +63,19 @@ class Movie4:
         bg=sky(dk); warm=4*dk*(1-dk); boxes=[]; gems=[]; slabs=[]; gl=[]; lines=[]; day=ramp(t,T_DAY[0],T_DAY[0]+.12); front=DEP*1.02*mj((t-T_DAY[0])/(T_DAY[1]-T_DAY[0])); fin=ramp(t,T_DAY[0],T_DAY[1])
         bd=DEP*eo((t-T_BOX[0])/(T_BOX[1]-T_BOX[0])) if t>T_BOX[0] else 0.
         if bd>.05 and cw>.003:
-            boxes.append(vbox(Q0,CY,d=bd,id=0,fill=.026*(1-.92*fin),face=.030*(1-.93*fin),edge=.17*(1-.62*fin),laser=.70*cw,grid=.09*(1-fin),lit=0.,op=cw)); a_,b_=box_lines(Q0,bd); lines+=[(L,CY,2.7,cw,.10,.5) for L in a_+b_]
-        hot=np.zeros(len(PTS4)); hc=np.zeros((len(PTS4),3))
+            boxes.append(vbox(Q0,CY,d=bd,id=0,fill=.026*(1-.92*fin),face=.030*(1-.93*fin),edge=.17*(1-.62*fin),laser=.70*cw,grid=.09*(1-fin),lit=0.,op=cw)); a_,b_=box_lines(Q0,bd); lines+=[(L,CY,5.4,cw,.10,.25) for L in a_+b_]
+        hide=np.zeros(len(PTS4))
         for i,a,q in STEPS:
             k=eo((t-a)/(.52*q)); off=1-ramp(t,a+.72*q,a+1.02*q)
             if t<a or off<=0: continue
-            c=LC4[LV[i]]; d=DEP*k; g=LV[i]==3; boxes.append(vbox(POSE[i],c,d=d,id=1+i,op=off,fill=.050 if not g else .028,face=.028,edge=.12 if not g else .08,lit=.75 if not g else .35)); a_,b_=box_lines(POSE[i],d); lines+=[(L,c,2.3,.95*off*(1 if not g else .75),.07,.42) for L in a_+b_]
+            c=LC4[LV[i]]; d=DEP*k; g=LV[i]==3; boxes.append(vbox(POSE[i],c,d=d,id=1+i,op=off,fill=.050 if not g else .028,face=.028,edge=.12 if not g else .08,lit=.75 if not g else .35)); a_,b_=box_lines(POSE[i],d); lines+=[(L,c,4.6,.95*off*(1 if not g else .75),.07,.21) for L in a_+b_]
             if i in BD:
                 B=Body(i,d) if d<DEP*.999 else BD[i]
                 if B.ok:
                     sh=1-ramp(t,a+.70*q,a+1.02*q); cs=s.pose(i,t)[0]; ctr=mix(cs,B.c,ramp(sh,0,1)); inten=ramp(t,a+.12*q,a+.45*q)*(1.+.8*ramp(t,a+.70*q,a+.95*q)); kk=max(sh,.02)
-                    gems.append(B.gem(mix(c,ONE,.30),.014*inten/max(kk,.25),.135*min(inten,1.4),1.*(sh>.03),kk,ctr)); lines+=[(L.repeat(1,0),mix(c,ONE,.72),2.8,min(1,inten)*(sh>.05),.22,.8) for L in B.edges(kk,ctr)]; gl.append(glow(ctr,c*np.array(110.*O4[i]*inten*(.25+.75*sh)),40.))
-                    w=min(inten,1)*sh; hot=np.maximum(hot,IN4[i]*w*(np.einsum('ij,j->i',PTS4-POSE[i][:3],Ryaw(POSE[i][3])[2])<d)); hc+=(IN4[i]*w)[:,None]*mix(c,ONE,.78)
+                    u=min(inten,1); on=u*(sh>.03); gems.append(B.gem(on,.92*on,kk,ctr)); gl.append(glow(ctr,c*np.array(110.*O4[i]*inten*(.25+.75*sh)),40.))   # the village inside the overlap is seen by day
+                    lines+=[(L.repeat(1,0),mix(c,ONE,.15),6.4,u*(sh>.05),.34,.2125) for L in B.edges(kk,ctr)]
+                    hide=np.maximum(hide,IN4[i]*u*sh*(np.einsum('ij,j->i',PTS4-POSE[i][:3],Ryaw(POSE[i][3])[2])<d))
         # photos
         big=1+.0*near; stage={}
         for i in range(NH):
@@ -119,7 +120,7 @@ class Movie4:
             A.line(np.array([V8(xs,yt,-h_),V8(-h_,yt,-h_),V8(-h_,yt,h_),V8(xs,yt,h_)]),WH,1.8,.75*u,.03,gk=.30)
             A.line(np.array([V8(xs,yt,z1_),V8(xs,y0_,z1_),V8(xs,y0_,z0_),V8(xs,yt,z0_)]),WH,1.8,.75*u,.03,gk=.30)
         if bd>.05 and fin<.995:
-            z=(PTS4-Q0[:3])@RT[2]; vis=z<bd; pc=mix(np.tile(lin([.55,.88,1.]),(len(PTS4),1)),np.clip(hc,0,1),hot[:,None]); A.dots(PTS4,pc,.038+.040*hot,(.30+.60*hot)*vis*(1-fin),rmin=.75,hid=0.,gk=.22,mask=True)
+            z=(PTS4-Q0[:3])@RT[2]; vis=z<bd; A.dots(PTS4,lin([.55,.88,1.]),.038,.30*vis*(1-fin)*(1-hide),rmin=.75,hid=0.,gk=.22,mask=True)
         for L,c,w,o,h,g in lines:
             if o>.01: A.line(L,c,w,float(o),h,gk=g)
         s_=(t-F0-.18)/.46

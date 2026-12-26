@@ -17,6 +17,7 @@ sh render.sh
 
 - `data/world.npz` は LoopNav の `plains_village_20` をもとに復元した村です。`data/trajectory.npy` は歩行時の視点の軌跡です。ブロックの模様は `code/textures.py` で生成します。
 - `code/s4.py` で視野の重なりと経過時間を評価し、`code/film.py` で記憶の厚みと動きを決めます。厚みの配分は 16、4、4、1、1、1 で、6 枚目で満杯になります。
+- 水色の四角すいがこれから生成する視点、色つきの四角すいが記憶の視点です。2 つが重なる範囲は、その中の村だけを昼の明るさで描き、記憶の色の線で囲みます（`code/s4.py` の `Body` と `code/film4.c` の `Gem`）。輪郭の太さは `code/film.py` の `lines` で決めていて、サイト上の小さい表示でも形がわかるように太めにしています。
 - `head/` の各 JSON に、正面、上縁、側面の配色を保存しています。`code/plates.py` で影のない地面を描き、`code/loop.py` の `visibility` でカメラの動きに合わせて箱と影を出し入れします。
 - `code/verify_loop.py` は 420 フレームの時刻、元映像との位置合わせ、最初と最後のフレームの一致を検査します。
 

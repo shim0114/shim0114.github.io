@@ -5,7 +5,7 @@ from scipy.spatial.transform import Slerp,Rotation
 mix=lambda a,b,x:np.asarray(a)*(1-x)+np.asarray(b)*x; ONE=np.ones(3)
 T_=.65; DEP=26.; f3=ctypes.c_float*3
 class VBox(ctypes.Structure): _fields_=[('p',f3),('R',ctypes.c_float*9),('t',ctypes.c_float),('d',ctypes.c_float),('col',f3)]+[(k,ctypes.c_float) for k in ('fill','face','edge','lit','laser','grid','op')]+[('id',ctypes.c_int)]
-class Gem(ctypes.Structure): _fields_=[('n',ctypes.c_int),('pl',(ctypes.c_float*4)*12),('col',f3),('fill',ctypes.c_float),('facet',ctypes.c_float),('op',ctypes.c_float)]
+class Gem(ctypes.Structure): _fields_=[('n',ctypes.c_int),('pl',(ctypes.c_float*4)*12),('day',ctypes.c_float),('clear',ctypes.c_float)]
 class Slab(ctypes.Structure): _fields_=[('c',f3),('r',f3),('u',f3),('w',f3),('hx',ctypes.c_float),('hy',ctypes.c_float),('hz',ctypes.c_float),('tex',ctypes.c_int),('col',f3)]+[(k,ctypes.c_float) for k in ('gain','edge','noise','sat','op','rim','mt')]
 class Glow(ctypes.Structure): _fields_=[('p',f3),('col',f3),('soft',ctypes.c_float)]
 class Look(ctypes.Structure): _fields_=[(k,ctypes.c_float) for k in ('ev','fog','fogd','skymix','time')]+[('fogc',f3),('dusk',ctypes.c_float),('dayb',ctypes.c_int)]+[(k,ctypes.c_float) for k in ('dayd','daya','daysoft','lift','warm','wave')]+[('wp',f3)]
@@ -27,11 +27,11 @@ class Body:                                 # exact common part of a past view b
             if len(U)<3: continue
             c=U.mean(0); n=h[:3]; a=U[0]-c; a/=np.linalg.norm(a); b=np.cross(n,a); s.F.append(U[np.argsort(np.arctan2((U-c)@b,(U-c)@a))])
     def edges(s,k=1.,c=None): c=s.c if c is None else c; return [c+(np.vstack([U,U[:1]])-s.c)*k for U in s.F]
-    def gem(s,col,fill,facet,op,k=1.,c=None):
+    def gem(s,day,clear,k=1.,c=None):
         c=s.c if c is None else c; g=Gem(); g.n=len(s.H)
         for j,h in enumerate(s.H):          # scaled about the centre and moved to c
             hh=(h[3]+h[:3]@s.c)*k-h[:3]@c; g.pl[j][:]=[float(h[0]),float(h[1]),float(h[2]),float(hh)]
-        g.col=fl3(col); g.fill=fill; g.facet=facet; g.op=op; return g
+        g.day=day; g.clear=clear; return g
 def vbox(p,col,d=DEP,id=0,op=1.,**k):
     v=VBox(); v.p=fl3(p[:3]); v.R[:]=[float(x) for x in Ryaw(p[3]).ravel()]; v.t=T_; v.d=d; v.col=fl3(col); v.op=op; v.id=id
     for a,b in dict(fill=.05,face=.05,edge=.10,lit=0.,laser=0.,grid=0.).items(): setattr(v,a,float(k.get(a,b)))

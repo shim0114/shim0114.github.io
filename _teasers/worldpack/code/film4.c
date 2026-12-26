@@ -1,7 +1,7 @@
-// Night village with light boxes: square view volumes, their exact common body, photo slabs, daylight inside a box
+// Night village with light boxes: square view volumes, photo slabs, daylight inside a box and inside the exact common body of two boxes
 #include "core.h"
 typedef struct { float p[3],R[9]; float t,d; float col[3]; float fill,face,edge,lit,laser,grid,op; int id; } VBox;
-typedef struct { int n; float pl[12][4]; float col[3]; float fill,facet,op; } Gem;
+typedef struct { int n; float pl[12][4]; float day,clear; } Gem;  // common body: daylight on the ground inside it, haze of the boxes taken away where it is seen
 typedef struct { float c[3],r[3],u[3],w[3]; float hx,hy,hz; int tex; float col[3]; float gain,edge,noise,sat,op,rim,mt; } Slab;
 typedef struct { float p[3],col[3],soft; } Glow;
 int sz_vbox(){return sizeof(VBox);} int sz_gem(){return sizeof(Gem);} int sz_slab(){return sizeof(Slab);} int sz_glow(){return sizeof(Glow);}
@@ -81,6 +81,8 @@ typedef struct { float c[3],r[3],u[3],w[3],h[3]; float op; } Glass; int sz_glass
 typedef struct { float ev,fog,fogd,skymix,time; float fogc[3]; float dusk; int dayb; float dayd,daya,daysoft; float lift; float warm,wave,wp[3]; } Look;
 int sz_look(){return sizeof(Look);}
 static const float WT[3]={.42f,-.10f,-.42f};
+static inline float gin(const Gem*b,const float*p){ float e=1e9f; for(int k=0;k<b->n;k++) e=fminf(e,-(dot3(b->pl[k],p)+b->pl[k][3])); return e; }  // depth of a point inside the body, negative outside
+static inline int gseen(const Gem*b,const float*o,const float*d,float th){ float a0=0,a1=1e9f; for(int k=0;k<b->n;k++){ float A=dot3(b->pl[k],o)+b->pl[k][3],B=dot3(b->pl[k],d); if(fabsf(B)<1e-9f){ if(A>0) return 0; continue; } float u=-A/B; if(B>0) a1=fminf(a1,u); else a0=fmaxf(a0,u); if(a0>=a1) return 0; } return a0<th; }  // does the ray meet it before th
 void frame4(int H,int Wd,float f,const float*cam,const float*R,int spp,const float*wn,const float*wd,const GB*GBUF,const Look*K,const float*bg,const VBox*V,int nv,uint32_t*const*AM,const Gem*Gm,int ng,const Slab*S,int ns,const Glow*L,int nl,const Glass*GL,const float*TXT,size_t ts,const float*NOI,float*img,float*glow,float*dep,float*mask){
   if(!ginit){ for(int i=0;i<=4096;i++)G22[i]=powf(i/4096.f,2.2f); ginit=1; } { int off=0,s=512; for(int i=0;i<10;i++){MS[i]=s;MO[i]=off;off+=s*s*3;s/=2; if(s<1)s=1;} }
   const RenderRegion crop=render_bounds(Wd,H);
@@ -93,6 +95,7 @@ void frame4(int H,int Wd,float f,const float*cam,const float*R,int spp,const flo
         float px=th*px1; float las[3]={0,0,0};
         for(int i=0;i<nv;i++){ const VBox*v=V+i; if(v->op<=0||v->d<.1f) continue; float z[3]; loc(v,p,z); float e=fminf(fminf(v->t*z[2]-fabsf(z[0]),v->t*z[2]-fabsf(z[1]))*(1/sqrtf(1+v->t*v->t)),v->d-z[2]); if(z[2]<=0) continue; if(v->laser>0){ float lw=fmaxf(.05f,.8f*px); float l=clampf(1.4f-fabsf(e)/lw,0,1)*v->laser*v->op; for(int k=0;k<3;k++) las[k]+=v->col[k]*l; } if(e>0&&v->lit>0&&(g->vis>>v->id&1)){ float c=PLANT(g->f)?.7f:.35f+.65f*fmaxf(0,((v->p[0]-p[0])*n[0]+(v->p[1]-p[1])*n[1]+(v->p[2]-p[2])*n[2])/sqrtf(dot3(z,z)+1e-4f)); float s=v->lit*v->op*c/(.30f+.0045f*z[2]*z[2]); for(int k=0;k<3;k++) q[k]+=al[k]*v->col[k]*s; } }
         if(K->dayb>=0&&K->daya>0){ const VBox*v=V+K->dayb; float z[3]; loc(v,p,z); float e=fminf(fminf(v->t*z[2]-fabsf(z[0]),v->t*z[2]-fabsf(z[1])),K->dayd-z[2]); float m=clampf(e/fmaxf(K->daysoft,1.2f*px)+.5f,0,1)*K->daya; for(int k=0;k<3;k++) q[k]=q[k]*(1-m)+g->d[k]*K->lift*m; }
+        for(int i=0;i<ng;i++){ const Gem*b=Gm+i; if(b->day<=0) continue; float m=clampf(gin(b,p)/fmaxf(.05f,1.2f*px)+.5f,0,1)*b->day; for(int k=0;k<3;k++) q[k]=q[k]*(1-m)+g->d[k]*K->lift*m; }
         float wm=0; if(K->wave>0){ float v[3]={p[0]-K->wp[0],p[1]-K->wp[1],p[2]-K->wp[2]}; float D=sqrtf(dot3(v,v)); wm=clampf((K->wave-D)/5.f,0,1); wm=wm*wm*(3-2*wm); for(int k=0;k<3;k++) q[k]=q[k]*(1-wm)+g->d[k]*(1+K->warm*WT[k])*wm; float r=(K->wave-1.0f-D)/.42f,r2=(K->wave-1.0f-D)/2.4f; float fl=(expf(-r*r)*.62f+expf(-r2*r2)*.10f)*clampf(1.5f-K->wave/80.f,0,1); static const float WC[3]={.75f,.95f,1.f}; for(int k=0;k<3;k++) las[k]+=WC[k]*fl; }
         float fg=1-expf(-fmaxf(0,th-K->fogd)*K->fog); fg*=clampf(1.15f-(p[1]-14)*.012f,0,1)*(1-wm); for(int k=0;k<3;k++) q[k]=q[k]*(1-fg)+K->fogc[k]*fg; tone(q,K->ev,C); for(int k=0;k<3;k++){ C[k]=C[k]+las[k]*(1-C[k]); G[k]+=las[k]*.35f; } }
       else { float gy=(y+.5f)/H; for(int k=0;k<3;k++) C[k]=bg[k]*(1-gy)+bg[3+k]*gy; }
@@ -101,12 +104,11 @@ void frame4(int H,int Wd,float f,const float*cam,const float*R,int spp,const flo
       if(GL&&GL->op>0){ float a[3]={cam[0]-GL->c[0],cam[1]-GL->c[1],cam[2]-GL->c[2]}; float q[3]={dot3(a,GL->r),dot3(a,GL->u),dot3(a,GL->w)},D[3]={dot3(d,GL->r),dot3(d,GL->u),dot3(d,GL->w)}; float tn=-1e9f,tf=1e9f; int F=0; for(int k=0;k<3;k++){ float dd=fabsf(D[k])<1e-7f?1e-7f:D[k]; float iv=1/dd,u=(-GL->h[k]-q[k])*iv,v=(GL->h[k]-q[k])*iv; int sg=0; if(u>v){float w=u;u=v;v=w;sg=1;} if(u>tn){tn=u;F=k*2+sg;} if(v<tf)tf=v; }
         if(tn<tf&&tn>.05f&&tn<th&&F!=3){ float l[3]={q[0]+D[0]*tn,q[1]+D[1]*tn,q[2]+D[2]*tn}; float cs=fabsf(D[F/2]); float fr=.055f+.60f*powf(1-cs,4); float ry=F/2==1?-D[1]:D[1]; float g=clampf(.5f+ry*.9f,0,1); float s=(F/2==2?l[0]/GL->h[0]:l[2]/GL->h[2])*.5f+l[1]/GL->h[1]*.42f*GL->h[1]/GL->h[0]; float st=(s>.46f&&s<.56f)||(s>.61f&&s<.645f)?.17f:0; float A=clampf(fr+st,0,.8f)*GL->op; for(int k=0;k<3;k++){ float R_=bg[3+k]*(1-g)+bg[k]*g; R_=R_*.85f+st*(.55f+.45f*(1-K->dusk)); C[k]=C[k]*(1-A)+fminf(R_,1.2f)*A; } } }
       ms+=veil;
+      float clr=0; for(int i=0;i<ng;i++) if(Gm[i].clear>clr&&gseen(Gm+i,cam,d,th)) clr=Gm[i].clear;
       // view boxes
       for(int i=0;i<nv;i++){ const VBox*v=V+i; if(v->op<=0||v->d<.1f) continue; float a0,a1; int s0,s1; if(!bint(v,cam,d,&a0,&a1,&s0,&s1)||a0>=th) continue; float e1=a1<th?a1:th; float p[3],q[3],a=0,gg=0; float len=e1-a0; float in=air[i]>=0?air[i]:len*.55f; a=1-expf(-v->fill*in);
         for(int e=0;e<2;e++){ float t=e?a1:a0; int s=e?s1:s0; if(s<0||(e&&a1>=th)) continue; for(int k=0;k<3;k++)p[k]=cam[k]+d[k]*t; loc(v,p,q); float nz; { float il=1/sqrtf(1+v->t*v->t); const float*ax=s<2?v->R:v->R+3; float sg=(s&1)?-1:1; float n[3]; if(s==4) for(int k=0;k<3;k++) n[k]=v->R[6+k]; else for(int k=0;k<3;k++) n[k]=(sg*ax[k]-v->t*v->R[6+k])*il; nz=fabsf(dot3(n,d)); } float gr; float ed=fedge(v,s,q,t*px1,&gr); float fr=(1-nz)*(1-nz); float w=e?.65f:1.f; a=1-(1-a)*(1-clampf(w*(v->face*(.45f+1.1f*fr)+v->edge*expf(-ed*.95f)),0,.85f)); gg+=gr*v->grid*w; }
-        a*=v->op*(1-veil*.55f); gg*=v->op*(1-veil); for(int k=0;k<3;k++){ C[k]+=v->col[k]*a*(1-C[k]*.85f); C[k]+=(v->col[k]*.5f+.5f)*gg*(1-C[k]); G[k]+=v->col[k]*a*.10f; } }
-      // the common body
-      for(int i=0;i<ng;i++){ const Gem*b=Gm+i; if(b->op<=0) continue; float a0=0,a1=1e9f; int s0=-1,s1=-1,ok=1; for(int k=0;k<b->n;k++){ float A=b->pl[k][0]*cam[0]+b->pl[k][1]*cam[1]+b->pl[k][2]*cam[2]+b->pl[k][3],B=dot3(b->pl[k],d); if(fabsf(B)<1e-9f){ if(A>0){ok=0;break;} continue; } float u=-A/B; if(B>0){ if(u<a1){a1=u;s1=k;} } else if(u>a0){a0=u;s0=k;} if(a0>=a1){ok=0;break;} } if(!ok||a0>=th) continue; float e1=a1<th?a1:th; float a=1-expf(-b->fill*(e1-a0)); static const float LD[3]={-.38f,.80f,.46f}; if(s0>=0){ float c=fabsf(dot3(b->pl[s0],d)),l=dot3(b->pl[s0],LD); a=1-(1-a)*(1-b->facet*(.30f+.45f*fmaxf(0,l)+.9f*(1-c)*(1-c))); } if(s1>=0&&a1<th){ float c=fabsf(dot3(b->pl[s1],d)); a=1-(1-a)*(1-b->facet*.45f*(.25f+(1-c)*(1-c))); } a=clampf(a,0,.94f)*b->op*(1-veil*.45f); for(int k=0;k<3;k++){ C[k]=C[k]*(1-a)+b->col[k]*a; G[k]+=b->col[k]*a*.34f; } }
+        a*=v->op*(1-veil*.55f)*(1-clr); gg*=v->op*(1-veil)*(1-clr); for(int k=0;k<3;k++){ C[k]+=v->col[k]*a*(1-C[k]*.85f); C[k]+=(v->col[k]*.5f+.5f)*gg*(1-C[k]); G[k]+=v->col[k]*a*.10f; } }
       for(int k=0;k<3;k++){acc[k]+=C[k];gl[k]+=G[k];} dsum+=th>400?400:th; }
     int p=y*Wd+x; for(int k=0;k<3;k++){img[3*p+k]=acc[k]/spp;glow[3*p+k]=gl[k]/spp;} dep[p]=dsum/spp; if(mask) mask[p]=ms/spp; if(MAT) MAT[p]=mm/spp; }
 }

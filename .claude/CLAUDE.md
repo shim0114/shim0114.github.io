@@ -17,6 +17,8 @@ Yuta Oshima の個人サイト(al-folio、Jekyll)です。サイトと CV の更
 - プレプリントは `@misc`、`abbr={Preprint}`、`kind={Preprint}` です。
 - ティザー画像は `assets/img/publication_preview/` に置き、`preview={ファイル名}` で指定します。
 - 映像から作る動くティザーは、GIF ではなくアニメーション WebP にします(色数の制限がなく、同じ容量で大きくできます)。スマホ幅や拡大表示でも粗く見えないように、幅は 960 px ほどにします。Eclipse Tokyo のティザーは、ゲームのリポジトリ(`shim0114/eclipse-tokyo`)の `docs/media/eclipse-tokyo-astra-main-1080p.mp4` の冒頭 12 秒から作りました(960 px、15 fps、品質 66)。
+- WorldPack のティザーは `_teasers/worldpack/` のコードで描いています。見せ方は本人が選んだもので、視点が重なる部分は村だけが昼の明るさになる演出、四角すいの輪郭は最初の版の 2 倍の太さ、箱はアレックスです。
+- 論文リストの画像の幅は、画像と文字が横に並ぶ画面で 150 px、PC では文字の右に 50 px の余白を残します(本人の希望)。`_sass/_base.scss` の `.publications` で指定しています。
 - NeurIPS や ICLR のように OpenReview で公開されている論文は、`url` に OpenReview のフォーラムのリンクを入れます。
 - ダウンロード数のバッジ(`impact_badge={160K+ downloads on Hugging Face}`)の数字は、サイトをビルドするたびに `huggingface` のリンク先の累計ダウンロード数に置き換わります(`_plugins/huggingface-downloads.rb`)。上から 2 桁だけ残して切り捨てます(168,231 なら 160K+)。bib に書いた数字は、取得に失敗したときに出る予備です。バッジのリンク先は `impact_url` で、本人がダウンロード数を見ている Model Pulse のページにしています。
 

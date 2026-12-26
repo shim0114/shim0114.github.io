@@ -1,0 +1,9 @@
+__pycache__/
+*.so
+code/film4_all.c
+data/light.npz
+data/photos.npz
+frames/
+source/
+video/
+verification.csv

@@ -1,0 +1,31 @@
+# WorldPack のティザー
+
+アレックスの箱に 6 枚の記憶が収まる 14 秒のループです。サイト上では TMLR 2026 と CVPR 2026 WS の両方で [同じ WebP](../../assets/img/publication_preview/worldpack_alex.webp) を使います。サイトのビルド時にこのフォルダのコードを実行する必要はありません。
+
+## 村のデータから描き直す
+
+Linux、Python 3.10 以降、C コンパイラ、FFmpeg と ffprobe、Node.js 18 以降を使用します。FFmpeg は libx264 と libwebp_anim が有効なものを使ってください。OpenMP があると描画を並列化できます。このディレクトリで次を実行します。
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r requirements.txt
+sh render.sh
+```
+
+出力先は `video/worldpack_alex_loop.mp4`（1920×1080、30 fps）と `../../assets/img/publication_preview/worldpack_alex.webp`（960×540、15 fps 相当）です。再実行するとそれぞれを上書きします。WebP は静止区間の重複フレームをまとめ、先頭と末尾を同じ絵にします。
+
+- `data/world.npz` は LoopNav の `plains_village_20` をもとに復元した村です。`data/trajectory.npy` は歩行時の視点の軌跡です。ブロックの模様は `code/textures.py` で生成します。
+- `code/s4.py` で視野の重なりと経過時間を評価し、`code/film.py` で記憶の厚みと動きを決めます。厚みの配分は 16、4、4、1、1、1 で、6 枚目で満杯になります。
+- `head/alex.json` が箱の配色です。`code/plates.py` で影のない地面を描き、`code/loop.py` の `visibility` でカメラの動きに合わせて箱と影を出し入れします。
+- `code/verify_loop.py` は 420 フレームの時刻、元映像との位置合わせ、最初と最後のフレームの一致を検査します。
+
+元動画の入力は不要です。照明と各視点の画像は初回に生成します。村や視点を変更して描き直す場合は、生成済みの `data/light.npz` と `data/photos.npz` を削除してから実行してください。描画環境やエンコーダーのバージョンにより、画素値やファイルサイズは多少変わります。
+
+## 手元の完成動画から WebP だけを作る
+
+14 秒、30 fps の完成動画がある場合は、次のコマンドでサイト用の画像だけを更新できます。
+
+```sh
+sh export.sh /path/to/worldpack_alex_loop.mp4
+```

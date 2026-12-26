@@ -1,10 +1,11 @@
 # The hollow head, painted from the pictures in ../head.  The head is 16 units wide; x to its left/right (-8..8), y up (0..16), z to the front (-8..8).
 from s4 import *
+from character import CHARACTER
 import json
 HEAD=os.path.join(HERE,'..','head')
 def appearance():
-    key='alex'
-    with open(os.path.join(HEAD,'alex.json')) as f: art=json.load(f)
+    key=CHARACTER
+    with open(os.path.join(HEAD,key+'.json')) as f: art=json.load(f)
     def grid(name):
         rows=[row.split() for row in art[name]]
         n=len(rows)

@@ -2,6 +2,7 @@
 import ctypes as ct, os, subprocess as sp, json
 from pathlib import Path
 import numpy as np
+from character import CHARACTER
 import film as m
 root=Path(__file__).resolve().parent.parent
 os.chdir(root)
@@ -39,7 +40,7 @@ def render(n,src,mask):
         cache=np.empty((h,w,L.coat_size()),np.uint8)
         eye,R,f=m.camera(t,H)
         e=np.ascontiguousarray(eye,'f');r=np.ascontiguousarray(R,'f')
-        L.surfaces(H,W,F(f),P(e),P(r),P(colors),x0,y0,w,h,P(cache))
+        L.surfaces(H,W,F(f),P(e),P(r),P(colors),x0,y0,w,h,P(cache),int(CHARACTER=='enderman'))
         geom=x0,y0,w,h,cache,frame
     x0,y0,w,h,cache,_=geom
     night=m.ramp(t,*m.T_DUSK) if t<m.T_C else 1-m.ramp(t,m.T_C+.12,m.T_C+1.46)

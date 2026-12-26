@@ -4,10 +4,10 @@ import os, time
 from scipy.ndimage import gaussian_filter
 import subprocess as sp
 import numpy as np
+from character import VIDEO
 from layer import convert,diffmap,split,rgba_smooth,H,W,P,T,L,h,w
 root=Path(__file__).resolve().parent.parent
 os.chdir(root)
-name='worldpack_alex_loop'
 # The camera pushes at 0.55s. During the return the head holds through the release of the photos.
 def visibility(n):
     t=n/30
@@ -67,9 +67,9 @@ def stream():
         raise RuntimeError("Failed to read scene or memory mask")
 
 def main():
-    (root/'video').mkdir(exist_ok=True)
-    path=Path('video')/(name+'.mp4')
-    raw=Path('video/stream.264')
+    path=VIDEO
+    path.parent.mkdir(exist_ok=True)
+    raw=path.with_suffix('.264')
     p=sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','yuv420p','-s','1920x1080','-r','30','-i','-',
            '-c:v','libx264','-threads','7','-preset','fast','-crf','12','-g','450','-bf','0',
            '-x264-params','aud=1:repeat-headers=1:scenecut=0','-an','-colorspace','bt709',

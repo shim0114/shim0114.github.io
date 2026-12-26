@@ -1,5 +1,6 @@
 """Verify the decoded movie's seam, timing, and alignment to the source."""
 from pathlib import Path
+from character import VIDEO
 import numpy as np,os,json,csv,subprocess as sp,hashlib
 os.chdir(Path(__file__).resolve().parent.parent)
 H,W=1080,1920
@@ -11,7 +12,7 @@ def movie(f):
     assert times==[i*times[1] for i in range(420)]
     return sp.Popen(['ffmpeg','-v','error','-threads','2','-i',f,'-map','0:v:0','-pix_fmt','yuv420p','-c:v','rawvideo','-threads','1','-f','rawvideo','-'],stdout=sp.PIPE)
 a=movie('source/nohead.mp4')
-b=movie('video/worldpack_alex_loop.mp4')
+b=movie(VIDEO)
 def err(u,v):
     return float(np.mean(np.abs(np.subtract(u,v,dtype=np.int16))))
 def sample(q):

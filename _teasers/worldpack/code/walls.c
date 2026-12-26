@@ -5,7 +5,7 @@
 
 typedef struct {
     float color[3];
-    float cover,front,rim,side,inside,localY,localX;
+    float cover,front,rim,side,inside,localY,localX,eyeGlow;
 } Coat;
 
 int coat_size(void) { return sizeof(Coat); }
@@ -17,7 +17,7 @@ static int texture_index(int id, const float *uv) {
 }
 
 void surfaces(int H,int Wd,float f,const float *cam,const float *R,
-              const float *colors,int x0,int y0,int w,int h,Coat *c) {
+              const float *colors,int x0,int y0,int w,int h,Coat *c,int glowingEyes) {
     const int spp=8;
     #pragma omp parallel for schedule(dynamic,4)
     for(int y=0;y<h;y++)for(int x=0;x<w;x++){
@@ -37,6 +37,14 @@ void surfaces(int H,int Wd,float f,const float *cam,const float *R,
             int face=id%6, box=id/6;
             if(id==5){
                 g->front++;
+                if(glowingEyes){
+                    // Distance to the two eye strips on Enderman's 32 x 32 face.
+                    float u=uv[0]*32, v=uv[1]*32;
+                    float dx=fmaxf(fabsf(fabsf(u-16)-8.5f)-4.5f,0);
+                    float dy=fmaxf(fabsf(v-17)-2,0);
+                    float d2=dx*dx+dy*dy;
+                    g->eyeGlow+=.72f*expf(-.29f*d2)+.28f*expf(-.044f*d2);
+                }
             } else if(face==3 && box!=3) g->rim++;
             else if(face==1 && box!=2) g->side++;
             else g->inside++;
@@ -47,6 +55,7 @@ void surfaces(int H,int Wd,float f,const float *cam,const float *R,
             for(int k=0;k<3;k++)g->color[k]*=a;
             g->cover=count/(float)spp; g->front*=a;g->rim*=a;g->side*=a;
             g->inside*=a;g->localY*=a; g->localX*=a;
+            g->eyeGlow*=a;
         }
     }
 }
@@ -64,6 +73,11 @@ static inline void wall_rgb(const Coat *p,float night,float warm,float filled,
     for(int k=0;k<3;k++){
         float col=p->color[k]*scale*light[k];
         col+=inner*(.04f+.068f*filled)*bounce[k]+.055f*spark*bounce[k];
+        if(p->eyeGlow>.0001f){
+            const float tint[3]={.74f,.11f,1.f};
+            float intensity=p->eyeGlow*(.72f+.28f*night);
+            col+=tint[k]*intensity*(.25f+.11f*glint);
+        }
         rgb[k]=clampf(col,0.f,1.f)*255;
     }
 }

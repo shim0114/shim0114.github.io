@@ -17,10 +17,22 @@ sh render.sh
 
 - `data/world.npz` は LoopNav の `plains_village_20` をもとに復元した村です。`data/trajectory.npy` は歩行時の視点の軌跡です。ブロックの模様は `code/textures.py` で生成します。
 - `code/s4.py` で視野の重なりと経過時間を評価し、`code/film.py` で記憶の厚みと動きを決めます。厚みの配分は 16、4、4、1、1、1 で、6 枚目で満杯になります。
-- `head/alex.json` が箱の配色です。`code/plates.py` で影のない地面を描き、`code/loop.py` の `visibility` でカメラの動きに合わせて箱と影を出し入れします。
+- `head/` の各 JSON に、正面、上縁、側面の配色を保存しています。`code/plates.py` で影のない地面を描き、`code/loop.py` の `visibility` でカメラの動きに合わせて箱と影を出し入れします。
 - `code/verify_loop.py` は 420 フレームの時刻、元映像との位置合わせ、最初と最後のフレームの一致を検査します。
 
 元動画の入力は不要です。照明と各視点の画像は初回に生成します。村や視点を変更して描き直す場合は、生成済みの `data/light.npz` と `data/photos.npz` を削除してから実行してください。描画環境やエンコーダーのバージョンにより、画素値やファイルサイズは多少変わります。
+
+## 箱のキャラクターを選ぶ
+
+引数なしの `sh render.sh` と `sh render.sh alex` は、従来どおりサイト用のアレックス版を更新します。ほかの 3 体は次のコマンドで個別に描画できます。
+
+```sh
+sh render.sh steve
+sh render.sh creeper
+sh render.sh enderman
+```
+
+この 3 体の MP4 と WebP はキャラクター別のファイル名で `video/` に保存され、サイト用の画像は変わりません。例えばスティーブ版は `video/worldpack_steve_loop.mp4` と `video/worldpack_steve.webp` です。
 
 ## 手元の完成動画から WebP だけを作る
 

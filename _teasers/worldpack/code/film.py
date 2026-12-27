@@ -21,7 +21,7 @@ def px(P): q=(np.atleast_2d(P)[:,:3]-_e)@_R.T; return np.c_[960+_f*q[:,0]/q[:,2]
 def unpx(x,y,z): return _e+_R.T@np.array([(x-960)/_f*z,-(y-540)/_f*z,z])
 RV=np.stack([_R[0],_R[1],_R[2]])                                    # facing the viewer
 # ---- memory tower
-HP=[float(x) for x in os.environ.get('HP','77,18.5,94,16.4,-86').split(',')]; FIG=png_head(np.array(HP[:3]),HP[3],HP[4]); TS=FIG['TS']; CH=FIG['CH']; STK=np.array(FIG['inner'],float); RS=np.stack([FIG['r'],-FIG['f'],[0,-1.,0]]); THK=[x/1.6875*CH/TS for x in THK]; HS2=TS/2-.06; PT=3.77; ORD=[int(i) for i in RANK4[:NP4]]
+HP=[float(x) for x in os.environ.get('HP','77,18.5,94,16.4,-86').split(',')]; FIG=png_head(np.array(HP[:3]),HP[3],HP[4]); TS=FIG['TS']; CH=FIG['CH']; STK=np.array(FIG['inner'],float); RS=np.stack([FIG['r'],-FIG['f'],[0,-1.,0]]); THK=[x/1.6875*CH/TS for x in THK]; HS2=TS/2-.06; PT=3.2; ORD=[int(i) for i in RANK4[:NP4]]
 foot={}; _y=STK[1]
 for i in ORD: foot[i]=_y; _y+=THK[LV[i]]*TS
 TOP=_y; HH=4.6                                                       # half size of a photo while it hangs in the common body

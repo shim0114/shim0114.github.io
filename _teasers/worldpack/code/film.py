@@ -7,7 +7,7 @@ WH=lin([.86,.93,1.]); NIGHT4=np.array([.13*.72,.13*.90,.13*1.32,.34*.56,.34*.80,
 sky=lambda k:mix(BGD,BGS,mj(2*k)) if k<.5 else mix(BGS,BGN4,mj(2*k-1))
 # ---- outlines, in pixels of the 1080p film: they have to read when the teaser is 150 px wide on the site
 W_VIEW,W_MEM,W_LAP,W_CAM,W_PATH=10.8,9.2,3.4,6.8,6.0                # the view to be generated, a memory, their overlap and the frame that scans it, the small cameras, the walk
-FAR=1.346                                                            # the small cameras are this much larger while the village is far away
+FAR=1.15                                                             # the small cameras are this much larger while the village is far away; more, and they cover each other
 # ---- one camera move, then a fixed view
 W0=np.array([57.,15.2,55.,-26.,34.5,np.log(114.5),np.log(np.tan(np.radians(39/2))),945.,540.]); C0=np.array([66.,14.6,66.,-27.,42.,np.log(99.),np.log(np.tan(np.radians(37/2))),965.,563.])
 T_PUSH=(.55,2.40); T_DUSK=(.75,2.20); T_BOX=(2.42,3.12)

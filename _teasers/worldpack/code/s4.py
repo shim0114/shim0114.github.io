@@ -27,10 +27,23 @@ class Body:                                 # exact common part of a past view b
             if len(U)<3: continue
             c=U.mean(0); n=h[:3]; a=U[0]-c; a/=np.linalg.norm(a); b=np.cross(n,a); s.F.append(U[np.argsort(np.arctan2((U-c)@b,(U-c)@a))])
     def edges(s,k=1.,c=None): c=s.c if c is None else c; return [c+(np.vstack([U,U[:1]])-s.c)*k for U in s.F]
-    def gem(s,day,clear,k=1.,c=None):
+    def cut(s,n,x):                         # the part that a plane across n has passed when it is the fraction x of the way through:
+        V=np.vstack(s.F)@n; h=V.min()+(V.max()-V.min())*x; E=[]; P=[]          # the plane, the outlines of that part, and of the section
+        for U in s.F:
+            d=U@n-h; Q=[]
+            for j in range(len(U)):
+                k=(j+1)%len(U)
+                if d[j]<=0: Q.append(U[j])
+                if (d[j]<0)!=(d[k]<0): p=U[j]+(U[k]-U[j])*d[j]/(d[j]-d[k]); Q.append(p); P.append(p)
+            if len(Q)>2: E.append(np.array(Q+Q[:1]))
+        if len(P)<3: return np.r_[n,-h],E,[]
+        P=np.array(P); c=P.mean(0); a=P[0]-c; a/=max(np.linalg.norm(a),1e-6); b=np.cross(n,a); P=P[np.argsort(np.arctan2((P-c)@b,(P-c)@a))]
+        return np.r_[n,-h],E,[np.vstack([P,P[:1]])]
+    def gem(s,day,clear,k=1.,c=None,plane=None):
         c=s.c if c is None else c; g=Gem(); g.n=len(s.H)
         for j,h in enumerate(s.H):          # scaled about the centre and moved to c
             hh=(h[3]+h[:3]@s.c)*k-h[:3]@c; g.pl[j][:]=[float(h[0]),float(h[1]),float(h[2]),float(hh)]
+        if plane is not None: g.pl[g.n][:]=[float(x) for x in plane]; g.n+=1
         g.day=day; g.clear=clear; return g
 def vbox(p,col,d=DEP,id=0,op=1.,**k):
     v=VBox(); v.p=fl3(p[:3]); v.R[:]=[float(x) for x in Ryaw(p[3]).ravel()]; v.t=T_; v.d=d; v.col=fl3(col); v.op=op; v.id=id

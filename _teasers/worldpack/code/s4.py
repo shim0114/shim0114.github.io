@@ -79,6 +79,6 @@ class Film4(Film):
     def draw(s,wn,wd,look,bg,boxes,gems,slabs,glows,glass=None):
         V=(VBox*max(1,len(boxes)))(*boxes); G=(Gem*max(1,len(gems)))(*gems); S=(Slab*max(1,len(slabs)))(*slabs); L_=(Glow*max(1,len(glows)))(*glows); AM=(ctypes.c_void_p*max(1,len(boxes)))(*[(s.am[b.id].ctypes.data if (s.gb is not None and b.id in s.am) else None) for b in boxes])
         s.L.frame4(s.H,s.W,ctypes.c_float(s.f),vp(s.cam),vp(s.R),s.spp if s.gb is not None else s.spp,vp(np.array(wn,F)),vp(np.array(wd,F)),None if s.gb is None else vp(s.gb),ctypes.byref(look),vp(np.array(bg,F)),V,len(boxes),AM,G,len(gems),S,len(slabs),L_,len(glows),None if glass is None else ctypes.byref(glass),vp(s.T),ctypes.c_size_t(s.T.shape[1]),vp(s.noi),vp(s.img),vp(s.glow),vp(s.dep),vp(s.mask))
-CY=lin([.30,.88,1.]); GO=lin([1.,.74,.26]); RO=lin([1.,.34,.50]); VI=lin([.58,.42,1.]); SL=lin([.55,.62,.74]); LC4=[GO,RO,VI,SL]
+CY=lin([.30,.88,1.]); LC4=[lin(c) for c in ([.184,.878,.478],[1.,.824,.290],[1.,.416,.333],[.55,.62,.74])]   # how much of a memory is kept, as on a traffic light: green all, yellow 1/4, red 1/16; grey is not used
 if __name__=='__main__':
     for r,i in enumerate(RANK4): print(r+1,K[i],'overlap %.3f'%O4[i],'score %.3f'%S4[i],'level',LV[i],POSE[i].round(1))

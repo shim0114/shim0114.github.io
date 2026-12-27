@@ -1,0 +1,27 @@
+{% comment %}
+  A teaser that is a video, without sound. Parameters:
+    name   the files are name-300.mp4 (beside the text), name-1280.mp4 (on phones), name-1920.mp4 (enlarged by a click)
+           and name-poster.webp (until the video has loaded)
+    image  the animated image that takes its place where a video may not start by itself, such as an iPhone in Low Power Mode
+    label  what screen readers say
+  assets/js/preview-video.js starts it when it comes near the screen, enlarges it, and swaps it for the image.
+{% endcomment %}
+{% assign video_path = include.name | prepend: '/assets/img/publication_preview/' %}
+<figure>
+  <video
+    class="preview z-depth-1 rounded"
+    width="1280"
+    height="720"
+    loop
+    muted
+    playsinline
+    preload="none"
+    poster="{{ video_path | append: '-poster.webp' | relative_url }}"
+    aria-label="{{ include.label | strip_html | escape }}"
+    data-large="{{ video_path | append: '-1920.mp4' | relative_url }}"
+    data-image="{{ include.image | relative_url }}"
+  >
+    <source media="(max-width: 575.98px)" src="{{ video_path | append: '-1280.mp4' | relative_url }}" type="video/mp4">
+    <source src="{{ video_path | append: '-300.mp4' | relative_url }}" type="video/mp4">
+  </video>
+</figure>

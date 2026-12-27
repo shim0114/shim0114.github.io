@@ -25,5 +25,5 @@ python3 code/verify_loop.py
 if [ "$WORLDPACK_HEAD" = alex ]; then
   sh export.sh
 else
-  sh export.sh "video/worldpack_${WORLDPACK_HEAD}_loop.mp4" "video/worldpack_${WORLDPACK_HEAD}.webp"
+  sh export.sh "video/worldpack_${WORLDPACK_HEAD}_loop.mp4" "video/worldpack_${WORLDPACK_HEAD}"
 fi

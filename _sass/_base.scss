@@ -1250,6 +1250,27 @@ nav[data-toggle="toc"] {
   z-index: 999;
 }
 
+// Teasers that are videos: the same as a picture beside the text and when enlarged (assets/js/preview-video.js)
+video.preview {
+  width: 100%;
+  height: auto;
+  vertical-align: middle;
+  cursor: zoom-in;
+}
+
+.preview-video-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background-color: color-mix(in srgb, var(--global-bg-color) 93%, transparent);
+  cursor: zoom-out;
+
+  video {
+    position: absolute;
+    transform-origin: top left;
+  }
+}
+
 #toc-sidebar {
   z-index: 1;
 }

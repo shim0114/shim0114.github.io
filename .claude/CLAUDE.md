@@ -16,8 +16,10 @@ Yuta Oshima の個人サイト(al-folio、Jekyll)です。サイトと CV の更
 - 会議論文は `@inproceedings` にして、`abbr={ICLR 2027}` のように略称と年、`booktitle={International Conference on Learning Representations (ICLR)}` のように「正式名称 (略称)」、`year` に会議の年、`kind={Conference}` を書きます。
 - プレプリントは `@misc`、`abbr={Preprint}`、`kind={Preprint}` です。
 - ティザー画像は `assets/img/publication_preview/` に置き、`preview={ファイル名}` で指定します。
-- 映像から作る動くティザーは、GIF ではなくアニメーション WebP にします(色数の制限がなく、同じ容量で大きくできます)。スマホ幅や拡大表示でも粗く見えないように、幅は 960 px ほどにします。Eclipse Tokyo のティザーは、ゲームのリポジトリ(`shim0114/eclipse-tokyo`)の `docs/media/eclipse-tokyo-astra-main-1080p.mp4` の冒頭 12 秒から作りました(960 px、15 fps、品質 66)。
-- WorldPack のティザーは `_teasers/worldpack/` のコードで描いています。見せ方は本人が選んだもので、視点が重なる部分は村だけが昼の明るさになる演出、箱はアレックスです。線の太さも本人が選びました。最初の版と比べて、大きい四角すいは 3 倍、村に立つ小さい四角すいは 3 倍(大きさは 1.3 倍)、経路は 3 倍で、重なりを囲む線だけは最初の版の細さのままです。
+- 映像から作る動くティザーは動画(MP4、H.264、音なし)にします。アニメーション WebP よりずっと小さい容量で、大きくなめらかに見せられます。`sh _teasers/preview_video.sh 元の動画 assets/img/publication_preview/名前` で 3 つの大きさの動画と、読み込むまで出す静止画を書き出し、`preview_video={名前}` と書きます。`名前-300.mp4` は文字の横(幅 150 px の 2 倍)、`名前-1280.mp4` はスマホ、`名前-1920.mp4` は押して拡大したときに使います。ブラウザは動画を縮めるのが苦手で、大きい動画 1 つで済ませると PC の一覧で線がぎざぎざになります。
+- `preview_video` を使うときも `preview` は残します。動画が自動で始まらない環境(省電力モードの iPhone など)で、代わりに出すアニメーション WebP(幅 960 px ほど)です。表示は `_includes/preview_video.liquid` と `assets/js/preview-video.js` で行っています。動画は画面に近づいてから読み込みます。
+- Eclipse Tokyo のティザーは、ゲームのリポジトリ(`shim0114/eclipse-tokyo`)の `docs/media/eclipse-tokyo-astra-main-1080p.mp4` の冒頭 12 秒から作りました。動画は上のスクリプトの最後に `12 4` を付けて書き出したもの(全体が激しく動くので圧縮を強めています)、WebP は 960 px、15 fps、品質 66 です。
+- WorldPack のティザーは `_teasers/worldpack/` のコードで描いています。見せ方は本人が選んだもので、視点が重なる部分は村だけが昼の明るさになる演出、箱はアレックスです。線の太さも本人が選びました。最初の版と比べて、大きい四角すいは 4 倍、村に立つ小さい四角すいは 4 倍(大きさは 1.3 倍)、経路は 3 倍で、重なりを囲む線だけは最初の版の細さのままです。四角すいの線は、地形に隠れる部分も薄くしません。記憶の四角すいは白で出て、重なりをスキャンし終えると色がつきます。
 - 論文リストの画像の幅は、画像と文字が横に並ぶ画面で 150 px、PC では文字の右に 50 px の余白を残します(本人の希望)。`_sass/_base.scss` の `.publications` で指定しています。
 - NeurIPS や ICLR のように OpenReview で公開されている論文は、`url` に OpenReview のフォーラムのリンクを入れます。
 - ダウンロード数のバッジ(`impact_badge={160K+ downloads on Hugging Face}`)の数字は、サイトをビルドするたびに `huggingface` のリンク先の累計ダウンロード数に置き換わります(`_plugins/huggingface-downloads.rb`)。上から 2 桁だけ残して切り捨てます(168,231 なら 160K+)。bib に書いた数字は、取得に失敗したときに出る予備です。バッジのリンク先は `impact_url` で、本人がダウンロード数を見ている Model Pulse のページにしています。

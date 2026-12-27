@@ -179,6 +179,11 @@
   ></script>
 {% endif %}
 
+{% if site.enable_publication_thumbnails %}
+  <!-- Moving teasers in the publication list -->
+  <script defer src="{{ '/assets/js/moving-previews.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}
+
 <!-- Load Common JS -->
 <script src="{{ '/assets/js/no_defer.js' | relative_url | bust_file_cache }}"></script>
 <script defer src="{{ '/assets/js/common.js' | relative_url | bust_file_cache }}"></script>

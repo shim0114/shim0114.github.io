@@ -13,7 +13,7 @@ python3 -m pip install -r requirements.txt
 sh render.sh
 ```
 
-出力先は `video/worldpack_alex_loop.mp4`（1920×1080、30 fps）と `../../assets/img/publication_preview/worldpack_alex.webp`（960×540、15 fps 相当）です。再実行するとそれぞれを上書きします。WebP は静止区間の重複フレームをまとめ、先頭と末尾を同じ絵にします。
+出力先は `video/worldpack_alex_loop.mp4`（1920×1080、30 fps）と `../../assets/img/publication_preview/worldpack_alex.webp`（960×540、15 fps 相当）です。再実行するとそれぞれを上書きします。続けて `../previews.py` が、PC の一覧用の小さい版（`worldpack_alex_small.webp`）と、動画を読み込むまで表示する 1 コマ目（`worldpack_alex_still.webp`）も作り直します。WebP は静止区間の重複フレームをまとめ、先頭と末尾を同じ絵にします。
 
 - `data/world.npz` は LoopNav の `plains_village_20` をもとに復元した村です。`data/trajectory.npy` は歩行時の視点の軌跡です。ブロックの模様は `code/textures.py` で生成します。
 - `code/s4.py` で視野の重なりと経過時間を評価し、`code/film.py` で記憶の厚みと動きを決めます。厚みの配分は 16、4、4、1、1、1 で、6 枚目で満杯になります。

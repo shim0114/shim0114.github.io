@@ -5,6 +5,9 @@ from heads import png_head
 FPS=30; mj=lambda x:(lambda x:x*x*x*(10+x*(-15+6*x)))(np.clip(x,0,1)); ramp=lambda t,a,b:mj((t-a)/(b-a)); eo=lambda x:1-(1-np.clip(x,0,1))**3
 WH=lin([.86,.93,1.]); NIGHT4=np.array([.13*.72,.13*.90,.13*1.32,.34*.56,.34*.80,.34*1.36,1.15,1.15,1.15],F); BGD=np.r_[lin([.735,.850,.930]),lin([.925,.950,.970])]; BGN4=np.r_[lin([.030,.045,.095]),lin([.085,.125,.225])]; BGS=np.r_[lin([.33,.36,.62]),lin([1.,.66,.47])]
 sky=lambda k:mix(BGD,BGS,mj(2*k)) if k<.5 else mix(BGS,BGN4,mj(2*k-1))
+# ---- outlines, in pixels of the 1080p film: they have to read when the teaser is 150 px wide on the site
+W_VIEW,W_MEM,W_LAP,W_CAM,W_PATH=8.1,6.9,3.4,5.1,6.0                # the view to be generated, a memory, their overlap, the small cameras, the walk
+FAR=1.346                                                            # the small cameras are this much larger while the village is far away
 # ---- one camera move, then a fixed view
 W0=np.array([57.,15.2,55.,-26.,34.5,np.log(114.5),np.log(np.tan(np.radians(39/2))),945.,540.]); C0=np.array([66.,14.6,66.,-27.,42.,np.log(99.),np.log(np.tan(np.radians(37/2))),965.,563.])
 T_PUSH=(.55,2.40); T_DUSK=(.75,2.20); T_BOX=(2.42,3.12)
@@ -18,7 +21,7 @@ def px(P): q=(np.atleast_2d(P)[:,:3]-_e)@_R.T; return np.c_[960+_f*q[:,0]/q[:,2]
 def unpx(x,y,z): return _e+_R.T@np.array([(x-960)/_f*z,-(y-540)/_f*z,z])
 RV=np.stack([_R[0],_R[1],_R[2]])                                    # facing the viewer
 # ---- memory tower
-HP=[float(x) for x in os.environ.get('HP','77,18.5,94,16.4,-86').split(',')]; FIG=png_head(np.array(HP[:3]),HP[3],HP[4]); TS=FIG['TS']; CH=FIG['CH']; STK=np.array(FIG['inner'],float); RS=np.stack([FIG['r'],-FIG['f'],[0,-1.,0]]); THK=[x/1.6875*CH/TS for x in THK]; HS2=TS/2-.06; PT=2.9; ORD=[int(i) for i in RANK4[:NP4]]
+HP=[float(x) for x in os.environ.get('HP','77,18.5,94,16.4,-86').split(',')]; FIG=png_head(np.array(HP[:3]),HP[3],HP[4]); TS=FIG['TS']; CH=FIG['CH']; STK=np.array(FIG['inner'],float); RS=np.stack([FIG['r'],-FIG['f'],[0,-1.,0]]); THK=[x/1.6875*CH/TS for x in THK]; HS2=TS/2-.06; PT=3.77; ORD=[int(i) for i in RANK4[:NP4]]
 foot={}; _y=STK[1]
 for i in ORD: foot[i]=_y; _y+=THK[LV[i]]*TS
 TOP=_y; HH=4.6                                                       # half size of a photo while it hangs in the common body
@@ -63,18 +66,18 @@ class Movie4:
         bg=sky(dk); warm=4*dk*(1-dk); boxes=[]; gems=[]; slabs=[]; gl=[]; lines=[]; day=ramp(t,T_DAY[0],T_DAY[0]+.12); front=DEP*1.02*mj((t-T_DAY[0])/(T_DAY[1]-T_DAY[0])); fin=ramp(t,T_DAY[0],T_DAY[1])
         bd=DEP*eo((t-T_BOX[0])/(T_BOX[1]-T_BOX[0])) if t>T_BOX[0] else 0.
         if bd>.05 and cw>.003:
-            boxes.append(vbox(Q0,CY,d=bd,id=0,fill=.026*(1-.92*fin),face=.030*(1-.93*fin),edge=.17*(1-.62*fin),laser=.70*cw,grid=.09*(1-fin),lit=0.,op=cw)); a_,b_=box_lines(Q0,bd); lines+=[(L,CY,5.4,cw,.10,.25) for L in a_+b_]
+            boxes.append(vbox(Q0,CY,d=bd,id=0,fill=.026*(1-.92*fin),face=.030*(1-.93*fin),edge=.17*(1-.62*fin),laser=.70*cw,grid=.09*(1-fin),lit=0.,op=cw)); a_,b_=box_lines(Q0,bd); lines+=[(L,CY,W_VIEW,cw,.10,.167) for L in a_+b_]
         hide=np.zeros(len(PTS4))
         for i,a,q in STEPS:
             k=eo((t-a)/(.52*q)); off=1-ramp(t,a+.72*q,a+1.02*q)
             if t<a or off<=0: continue
-            c=LC4[LV[i]]; d=DEP*k; g=LV[i]==3; boxes.append(vbox(POSE[i],c,d=d,id=1+i,op=off,fill=.050 if not g else .028,face=.028,edge=.12 if not g else .08,lit=.75 if not g else .35)); a_,b_=box_lines(POSE[i],d); lines+=[(L,c,4.6,.95*off*(1 if not g else .75),.07,.21) for L in a_+b_]
+            c=LC4[LV[i]]; d=DEP*k; g=LV[i]==3; boxes.append(vbox(POSE[i],c,d=d,id=1+i,op=off,fill=.050 if not g else .028,face=.028,edge=.12 if not g else .08,lit=.75 if not g else .35)); a_,b_=box_lines(POSE[i],d); lines+=[(L,c,W_MEM,.95*off*(1 if not g else .75),.07,.14) for L in a_+b_]
             if i in BD:
                 B=Body(i,d) if d<DEP*.999 else BD[i]
                 if B.ok:
                     sh=1-ramp(t,a+.70*q,a+1.02*q); cs=s.pose(i,t)[0]; ctr=mix(cs,B.c,ramp(sh,0,1)); inten=ramp(t,a+.12*q,a+.45*q)*(1.+.8*ramp(t,a+.70*q,a+.95*q)); kk=max(sh,.02)
                     u=min(inten,1); on=u*(sh>.03); gems.append(B.gem(on,.92*on,kk,ctr)); gl.append(glow(ctr,c*np.array(110.*O4[i]*inten*(.25+.75*sh)),40.))   # the village inside the overlap is seen by day
-                    lines+=[(L.repeat(1,0),mix(c,ONE,.15),6.4,u*(sh>.05),.34,.2125) for L in B.edges(kk,ctr)]
+                    lines+=[(L.repeat(1,0),mix(c,ONE,.15),W_LAP,u*(sh>.05),.34,.4) for L in B.edges(kk,ctr)]
                     hide=np.maximum(hide,IN4[i]*u*sh*(np.einsum('ij,j->i',PTS4-POSE[i][:3],Ryaw(POSE[i][3])[2])<d))
         # photos
         big=1+.0*near; stage={}
@@ -83,19 +86,19 @@ class Movie4:
             if cl:
                 if st==2 and cw>.003: slabs.append(slab(c,Rn,h,hz,i,LC4[LV[i]],gain=.96,edge=.10,op=cw,mt=1.))
                 p=POSE[i]; Rn=Ryaw(p[3]); c=p[:3]+Rn[2]*PT; h=PT*T_; hz=.05; opn=u2 if LV[i]<3 else 1.; st=0
-            sel=LV[i]<3; act=[e for e in STEPS if e[0]==i]; on=(ramp(t,act[0][1],act[0][1]+.3) if act else 0.)*(1-ramp(t,T_C+.2,T_C+.9)); col=mix(WH,LC4[LV[i]],on); out=0. if sel else ramp(t,STEPS[-1][1]+.45,STEPS[-1][1]+.95)*(1-ramp(t,T_C+.3,T_C+1.0)); w0=mix(1.55,1.,near) if st==0 else 1.
+            sel=LV[i]<3; act=[e for e in STEPS if e[0]==i]; on=(ramp(t,act[0][1],act[0][1]+.3) if act else 0.)*(1-ramp(t,T_C+.2,T_C+.9)); col=mix(WH,LC4[LV[i]],on); out=0. if sel else ramp(t,STEPS[-1][1]+.45,STEPS[-1][1]+.95)*(1-ramp(t,T_C+.3,T_C+1.0)); w0=mix(FAR,1.,near) if st==0 else 1.
             pulse=0.
             if st==2: a,q=act[0][1:]; ld=a+1.71*q; pulse=np.exp(-max(0,t-ld)/.16); pulse+=.55*np.exp(-((t-F0-.05-(foot[i]-STK[1])/40)/.13)**2)
             if st==0 and w0!=1: p=POSE[i]; c=p[:3]+Ryaw(p[3])[2]*PT*w0; h=h*w0
             slabs.append(slab(c,Rn,h,hz,i,col*(1+1.2*pulse),gain=(.96+.35*pulse)*(1-.62*out),edge=.085 if st<2 else .10,sat=1-.75*out,rim=1.+2.*pulse,op=opn,mt=float(st>0)))
-            if st==0:
-                gl.append(glow(c,np.array([.5,.75,1.])*1.7*dk*(1-out),3.)); ap=POSE[i][:3]; lines+=[(np.linspace(ap,c+Rn[0]*h*x+Rn[1]*h*y,14),col,1.7,mix(.55,.70,dk)*(1-.5*out)*max(opn,.6),.25,.15) for x in (-1,1) for y in (-1,1)]
-            elif st==1 or st==2:
-                p=POSE[i]; Rp=Ryaw(p[3]); cc=p[:3]+Rp[2]*PT; hh=PT*T_; lines+=[(np.linspace(p[:3],cc+Rp[0]*hh*x+Rp[1]*hh*y,14),LC4[LV[i]],1.5,.42,.2,.12) for x in (-1,1) for y in (-1,1)]; C=[cc+Rp[0]*hh*x+Rp[1]*hh*y for x,y in ((-1,-1),(1,-1),(1,1),(-1,1),(-1,-1))]; lines.append((np.array(C),LC4[LV[i]],1.5,.42,.2,.12))
+            if st==0: gl.append(glow(c,np.array([.5,.75,1.])*1.7*dk*(1-out),3.))
+            # the camera stays when its photo has left: as thick and as bright as before, only in the colour of the memory
+            p=POSE[i]; Rp=Ryaw(p[3]); wn=mix(FAR,1.,near); cc=p[:3]+Rp[2]*PT*wn; hh=PT*T_*wn; C=[cc+Rp[0]*hh*x+Rp[1]*hh*y for x,y in ((-1,-1),(1,-1),(1,1),(-1,1))]
+            lines+=[(np.linspace(p[:3],q,14),col,W_CAM,mix(.75,.80,dk)*(1-.5*out),.35,.05) for q in C]+[(np.array(C+C[:1]),col,W_CAM,.85*(1-.5*out),.35,.04)]
         land=[i for i in ORD if stage[i]==2]; wt=sum(THK[LV[i]] for i in land)
         if (wt>0 or t>T_BOX[0]) and cw>.003: gl.append(glow([STK[0],STK[1]+CH*.45,STK[2]],np.array([.75,.72,1.])*(2.+38*min(1,wt))*cw,46.))
         # the view to be generated
-        den=1-ramp(t,T_DAY[0]+.05,T_DAY[1]-.05)+(ramp(t,T_C+.35,T_C+1.15) if cl else 0.); w0=mix(1.55,1.,near); RT=Ryaw(Q0[3]); slabs.append(slab(Q0[:3]+RT[2]*PT*w0,RT,PT*T_*w0,.05,NH,CY,gain=.98,edge=.10,noise=.985*den)); lines+=[(np.linspace(Q0[:3],Q0[:3]+RT[2]*PT*w0+RT[0]*PT*T_*w0*x+RT[1]*PT*T_*w0*y,14),CY,2.,.9,.3,.3) for x in (-1,1) for y in (-1,1)]
+        den=1-ramp(t,T_DAY[0]+.05,T_DAY[1]-.05)+(ramp(t,T_C+.35,T_C+1.15) if cl else 0.); w0=mix(FAR,1.,near); RT=Ryaw(Q0[3]); slabs.append(slab(Q0[:3]+RT[2]*PT*w0,RT,PT*T_*w0,.05,NH,CY,gain=.98,edge=.10,noise=.985*den)); lines+=[(np.linspace(Q0[:3],Q0[:3]+RT[2]*PT*w0+RT[0]*PT*T_*w0*x+RT[1]*PT*T_*w0*y,14),CY,W_CAM*1.18,.9,.3,.1) for x in (-1,1) for y in (-1,1)]
         m=np.clip((t-F0-.45)/1.0,0,1); m=mj(m)
         if m>0 and cw>.003:
             c0=np.array([STK[0],TOP+.12,STK[2]]); p1=c0+np.array([0,9.,0]); p2=mix(c0,HERO,.80)+np.array([0,3.,0]); c=(1-m)**3*c0+3*m*(1-m)**2*p1+3*m*m*(1-m)*p2+m**3*HERO; slabs.append(slab(c,slerp(RS,RH,ramp(m,.05,.95)),mix(TS/2,HS,m)*mix(.02,1.,eo((t-F0-.45)/.26)),.10,NH,CY,gain=.98,edge=.12,noise=.985*(den if not cl else 0.),op=cw,mt=1.))
@@ -114,7 +117,7 @@ class Movie4:
             return None
         A.draw(NIGHT4,DAY,lk,bg,boxes,gems,slabs,gl,gz)
         if dk>.02: A.dots(eye+STAR*385.,SCL,np.where(SOP>.5,1.05,.70)*385./f*s.H/1080,SOP*dk,rmin=.55,hid=0.,gk=.30)
-        A.line(PATH4,mix(ONE,lin([.62,.78,1.]),dk),mix(3.2,2.0,near),mix(.90,.42,dk),.15,gk=.10)
+        A.line(PATH4,mix(ONE,lin([.62,.78,1.]),dk),mix(W_PATH+.4,W_PATH,near),min(1.,1.732*mix(.90,.42,dk)),.22,gk=.033)
         if t>T_BOX[0] and cw>.003 and not NOHEAD:     # the fixed budget: an empty glass case that the memories fill exactly
             u=ramp(t,T_BOX[0]+.2,T_BOX[1])*cw; V8=lambda x,y,z:FIG['O']+FIG['r']*x+np.array([0,1.,0])*y+FIG['f']*z; h_=TS/2+.04; yt=S_+.03; xs=S_/2+.03
             A.line(np.array([V8(xs,yt,-h_),V8(-h_,yt,-h_),V8(-h_,yt,h_),V8(xs,yt,h_)]),WH,1.8,.75*u,.03,gk=.30)
@@ -129,8 +132,8 @@ class Movie4:
             for j in range(60):
                 x=(j+.5)/60
                 if tl<=x<=hd: b_=np.exp(-(hd-x)*2.6); A.line(AR[j:j+2],mix(CY,ONE,.55),3.4,.95*b_,.35,gk=.9)
-        for i in range(NH): A.dots(POSE[i][:3],mix(WH,LC4[LV[i]],(ramp(t,*[(e[1],e[1]+.3) for e in STEPS if e[0]==i][0]) if any(e[0]==i for e in STEPS) else 0.)*(1-ramp(t,T_C+.2,T_C+.9))),.20,.95,rmin=3.2,hid=.8,gk=.25)
-        A.dots(Q0[:3],CY,.26,1.,rmin=5.,hid=1.,gk=.6); return A.finish(bk=mix(.50,1.,dk),vig=.10+.10*dk,seed=7)
+        for i in range(NH): A.dots(POSE[i][:3],mix(WH,LC4[LV[i]],(ramp(t,*[(e[1],e[1]+.3) for e in STEPS if e[0]==i][0]) if any(e[0]==i for e in STEPS) else 0.)*(1-ramp(t,T_C+.2,T_C+.9))),.20,.95,rmin=6.2,hid=.8,gk=.25)
+        A.dots(Q0[:3],CY,.26,1.,rmin=7.8,hid=1.,gk=.6); return A.finish(bk=mix(.50,1.,dk),vig=.10+.10*dk,seed=7)
     def frame(s,t): return s.draw(t)
 def pipe(out,W,H,fps,crf,preset,pix='rgb24'):
     import subprocess; return subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt',pix,'-s',f'{W}x{H}','-r',str(fps),'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset',preset,'-threads','3','-crf',str(crf),'-g','210' if pix=='rgb24' else '450','-movflags','+faststart',out+'.tmp.mp4'],stdin=subprocess.PIPE)

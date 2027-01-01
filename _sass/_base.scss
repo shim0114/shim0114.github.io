@@ -929,6 +929,42 @@ footer.sticky-bottom {
   }
 }
 
+// Side projects: the list of papers, with room for the games' videos on their own page
+.side-projects {
+  .title a {
+    color: inherit;
+
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
+  }
+
+  .periodical a {
+    border-bottom: 1px dashed var(--global-theme-color);
+
+    &:hover {
+      border-bottom-style: solid;
+      text-decoration: none;
+    }
+  }
+
+  // only the page has headings, and only there do the videos grow
+  @media (min-width: 576px) {
+    h2.bibliography + ol.bibliography > li {
+      margin-bottom: 1.6rem;
+
+      > .row > .abbr {
+        flex-basis: 43%;
+      }
+
+      > .row > .abbr + div {
+        margin-right: 0;
+      }
+    }
+  }
+}
+
 // Rouge Color Customization
 figure.highlight {
   margin: 0 0 1rem;

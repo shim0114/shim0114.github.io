@@ -1,0 +1,27 @@
+# Side projects, by kind. _pages/side-projects.md lists them all under the name of their kind.
+# Put a new game at the top of its list: the home page always shows the video of the first one (_includes/side_projects.liquid).
+#
+# teaser: NAME of the moving teaser in assets/img/publication_preview/ (NAME.webp, NAME_small.webp and NAME_still.webp,
+#         made by _teasers/previews.py)
+
+- kind: Vibe-coded games
+  badge: Browser game
+  projects:
+    - key: kagesumi
+      name: KAGESUMI
+      name_ja: 影墨
+      year: 2027
+      about: A 3D sword-action game in an ink-wash world. Every slash splashes ink across it.
+      built_with: Claude Opus 5.6
+      teaser: kagesumi
+      play: https://claude.ai/artifact/7rW1HBAb2Te74EoRA7qNFZ
+
+    - key: eclipse-tokyo
+      name: Eclipse Tokyo
+      name_ja: 月蝕トーキョー
+      year: 2026
+      about: A 3D sword-action game. The moon goes dark, and you cut your way through a locked-down Tokyo.
+      built_with: Claude Fable 5.2, GPT-6.3 Astra, and Claude Opus 5.6
+      teaser: eclipse_tokyo
+      play: https://claude.ai/artifact/67DNDN2VTnVJnSBueRRadS
+      github: https://github.com/shim0114/eclipse-tokyo

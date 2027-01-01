@@ -1,3 +1,33 @@
-<div class="publications">
-  {% bibliography --file side_projects --group_by none %}
+{% comment %}
+  Side projects on the home page: one entry for all the games. Its video and its list of names come from
+  _data/side_projects.yml, where the newest game stands first, so a new game shows up here by itself.
+{% endcomment %}
+{% assign games = site.data.side_projects.first.projects %}
+{% assign teaser = games.first.teaser | prepend: '/assets/img/publication_preview/' %}
+{% assign page_url = '/side-projects/' | relative_url %}
+
+<div class="publications side-projects">
+  <ol class="bibliography">
+    <li>
+      <div class="row">
+        <div class="col col-sm-2 abbr">
+          <abbr class="badge rounded w-100">Games</abbr>
+          {% include moving_preview.liquid name=teaser alt=games.first.name link=page_url %}
+        </div>
+        <div class="col-sm-8">
+          <div class="title"><a href="{{ page_url }}">Making 3D games by vibe-coding</a></div>
+          <div class="author">I direct, and coding agents write the code. The games run in your browser.</div>
+          <div class="periodical">
+            {% for game in games -%}
+              <a href="{{ page_url }}#{{ game.key }}">{{ game.name }}</a> ({{ game.year }})
+              {%- unless forloop.last %}, {% endunless %}
+            {%- endfor %}
+          </div>
+          <div class="links">
+            <a href="{{ page_url }}" class="btn btn-sm z-depth-0" role="button">See the games</a>
+          </div>
+        </div>
+      </div>
+    </li>
+  </ol>
 </div>

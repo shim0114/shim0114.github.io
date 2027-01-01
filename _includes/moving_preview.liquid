@@ -2,10 +2,12 @@
   A moving teaser, in the three files that _teasers/previews.py makes: NAME.webp for phones and for the enlarged view,
   NAME_small.webp for the list on wider screens, and NAME_still.webp, its first picture. The page starts with the still
   picture; assets/js/moving-previews.js puts the moving one in its place when it comes near the screen.
-  Parameters: name (the path without .webp) and alt.
+  Parameters: name (the path without .webp), alt, and link (the page that a click opens; without it, a click enlarges the
+  picture).
 {% endcomment %}
 {% assign preview_url = include.name | relative_url %}
 
+{% if include.link %}<a href="{{ include.link }}" class="preview-link">{% endif %}
 <figure>
   <picture>
     <source media="(min-width: 576px)" data-srcset="{{ preview_url }}_small.webp">
@@ -17,7 +19,10 @@
       width="100%"
       height="auto"
       alt="{{ include.alt }}"
-      data-zoomable
+      {% unless include.link %}
+        data-zoomable
+      {% endunless %}
     >
   </picture>
 </figure>
+{% if include.link %}</a>{% endif %}

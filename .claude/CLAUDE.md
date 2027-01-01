@@ -23,6 +23,14 @@ Yuta Oshima の個人サイト(al-folio、Jekyll)です。サイトと CV の更
 - NeurIPS や ICLR のように OpenReview で公開されている論文は、`url` に OpenReview のフォーラムのリンクを入れます。
 - ダウンロード数のバッジ(`impact_badge={160K+ downloads on Hugging Face}`)の数字は、サイトをビルドするたびに `huggingface` のリンク先の累計ダウンロード数に置き換わります(`_plugins/huggingface-downloads.rb`)。上から 2 桁だけ残して切り捨てます(168,231 なら 160K+)。bib に書いた数字は、取得に失敗したときに出る予備です。バッジのリンク先は `impact_url` で、本人がダウンロード数を見ている Model Pulse のページにしています。
 
+### サイドプロジェクト
+
+- ゲームは `_data/side_projects.yml` に書きます。新しいゲームは `projects` のいちばん上に足してください。サイドプロジェクトのページは、論文の一覧と同じ形で、種類の名前(Vibe-coded games)を見出しにして並べます。
+- トップページの side projects は、ゲーム全部で 1 件です。いちばん上のゲームの動画を自動で出すので、常に最新のゲームの動画が載ります(本人の希望)。ゲーム名と年の並びも、同じファイルから出ます。
+- 動画は `assets/img/publication_preview/` に `NAME.webp` を置き、`python3 _teasers/previews.py` で `NAME_small.webp` と `NAME_still.webp` を作ります。`teaser:` には、拡張子なしの `NAME` を書きます。
+- サイドプロジェクトのページでは、動画を論文の画像より大きく見せます(`_sass/_base.scss` の `.side-projects`)。
+- KAGESUMI のティザーは、ゲームの見せ場集の動画(1080p)から 10 秒ぶんを選んで作りました(960 px、15 fps、品質 44)。
+
 ### About ページ
 
 - 研究紹介の段落(`_pages/about.md` の `research-themes`)は文章だけにします。会議名のリンクや、カーソルを合わせたときの表示は付けません(本人の希望)。
